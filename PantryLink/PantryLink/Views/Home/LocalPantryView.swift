@@ -12,10 +12,19 @@ struct LocalPantryView: View {
     @ObservedObject var location = LocationManager.shared
     @State var selectedPantry: IdentifiableMapItem? = nil
     @State private var scrolledIndex: Int? = 0
+    @State private var selectedPantryLinkPantry: Pantry? = nil
+    @State private var timedOut = false
+    @State private var timeoutTask: Task<Void, Never>? = nil
+
+    /// How long we wait for location + pantries before falling back to Apple Maps.
+    private let timeoutSeconds: UInt64 = 15
 
     private var locationDenied: Bool {
-        location.manager.authorizationStatus == .denied
-            || location.manager.authorizationStatus == .restricted
+        location.authorizationStatus == .denied || location.authorizationStatus == .restricted
+    }
+
+    private var isWorking: Bool {
+        !location.locationReady || location.isLoadingPantries
     }
 
     var body: some View {
@@ -28,18 +37,14 @@ struct LocalPantryView: View {
                     actionTitle: "Open Settings",
                     action: openAppSettings
                 )
+            } else if timedOut {
+                noPantriesNearbyState
             } else if !location.locationReady {
                 PLLoadingView(message: "Finding your location...")
             } else if location.isLoadingPantries {
                 PLLoadingView(message: "Looking for pantries near you...")
             } else if location.allPantries.isEmpty {
-                PLEmptyState(
-                    icon: "mappin.slash",
-                    title: "No pantries found nearby",
-                    message: "We couldn't find any pantries near you right now. Please try again.",
-                    actionTitle: "Try Again",
-                    action: { location.findPantries() }
-                )
+                noPantriesNearbyState
             } else {
                 pantryCarousel
 
@@ -51,14 +56,75 @@ struct LocalPantryView: View {
             BasicPantryPopUpView(mapItem: pantry.mapItem)
                 .presentationDetents([.medium, .large])
         }
+        .sheet(item: $selectedPantryLinkPantry) { pantry in
+            NavigationStack {
+                PantryDetailView(pantry: pantry)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button("Done") { selectedPantryLinkPantry = nil }
+                                .tint(PL.accent)
+                        }
+                    }
+            }
+        }
         .onAppear {
             location.checkLocationAuthorization()
+            startTimeout()
+        }
+        .onDisappear {
+            timeoutTask?.cancel()
         }
         .onChange(of: location.locationReady) { _, newValue in
-            if newValue {
+            if newValue && !timedOut {
                 location.findPantries()
             }
         }
+    }
+
+    // Shown when no pantry is within 30 miles, or the search took too long
+    private var noPantriesNearbyState: some View {
+        VStack(spacing: PL.spacingS) {
+            PLEmptyState(
+                icon: "mappin.slash",
+                title: "Uh oh! We cannot locate any pantries near you.",
+                message: "You can still find food pantries in your area using Apple Maps.",
+                actionTitle: "Find Pantries in Maps",
+                action: openPantrySearchInMaps
+            )
+            Button("Try Again", action: retry)
+                .font(.body.weight(.semibold))
+                .tint(PL.accent)
+                .frame(minHeight: PL.tapTarget)
+        }
+    }
+
+    // MARK: - Timeout / retry
+
+    private func startTimeout() {
+        timeoutTask?.cancel()
+        guard isWorking else { return }
+        timeoutTask = Task { @MainActor in
+            try? await Task.sleep(nanoseconds: timeoutSeconds * 1_000_000_000)
+            guard !Task.isCancelled, isWorking else { return }
+            location.cancelPantrySearch() // stop the spinner
+            timedOut = true
+        }
+    }
+
+    /// Re-checks location permission, then searches again.
+    private func retry() {
+        timedOut = false
+        location.checkLocationAuthorization()   // re-reads permission; asks if not decided yet
+        if locationDenied { return }            // the "Location is turned off" state takes over
+        if location.locationReady {
+            location.findPantries()
+        }
+        startTimeout()
+    }
+
+    /// Opens Apple Maps showing pantries near the user.
+    private func openPantrySearchInMaps() {
+        PantryMapsLauncher.openPantries(near: location.lastKnownLocation)
     }
 
     // Swipeable carousel of nearby pantries (sorted by distance, max 20).
@@ -100,7 +166,11 @@ struct LocalPantryView: View {
         PLCard {
             VStack(alignment: .leading, spacing: PL.spacingM) {
                 Button {
-                    selectedPantry = IdentifiableMapItem(mapItem: pantry)
+                    if let linkPantry = location.pantryLinkByItem[ObjectIdentifier(pantry)] {
+                        selectedPantryLinkPantry = linkPantry
+                    } else {
+                        selectedPantry = IdentifiableMapItem(mapItem: pantry)
+                    }
                 } label: {
                     VStack(alignment: .leading, spacing: PL.spacingS) {
                         SnapshotImageView(coordinate: pantry.placemark.coordinate, location: location)
@@ -120,9 +190,15 @@ struct LocalPantryView: View {
                                 .foregroundStyle(.secondary)
                         }
 
-                        Text("Tap for details")
-                            .font(.caption)
-                            .foregroundStyle(PL.accent)
+                        if location.pantryLinkByItem[ObjectIdentifier(pantry)] != nil {
+                            Label("On PantryLink · tap to see what's in stock", systemImage: "checkmark.seal.fill")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(PL.accent)
+                        } else {
+                            Text("Tap for details")
+                                .font(.caption)
+                                .foregroundStyle(PL.accent)
+                        }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .contentShape(Rectangle())

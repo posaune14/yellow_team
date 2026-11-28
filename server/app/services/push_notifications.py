@@ -1,213 +1,171 @@
 """
-Apple Push Notification Service (APNs) integration for PantryLink.
-Sends push notifications to iOS devices when new stream announcements are made.
+Apple Push Notification service (APNs) for PantryLink.
+
+Every time a pantry posts to its stream, every registered device gets:
+    "<Pantry name> posted an update"
+
+Configuration (environment variables):
+    APNS_KEY_ID           Key ID of the .p8 auth key (e.g. 3Z8GQ825TJ)
+    APNS_TEAM_ID          Apple Developer Team ID that owns the key
+    APNS_PRIVATE_KEY      Contents of the .p8 file (\\n-escaped newlines are OK)
+      or APNS_PRIVATE_KEY_PATH  Path to the .p8 file (handy for local dev)
+    APNS_BUNDLE_ID        App bundle ID (default com.sambol.pantrylink)
+
+Device tokens from App Store / TestFlight builds only work against the
+production APNs host, while Xcode debug builds only work against sandbox.
+We send to production first and automatically retry on sandbox when APNs
+says the token belongs to the other environment, so both kinds of installs
+get notified without any configuration.
 """
 
-import jwt
-import time
-import json
-import httpx
 import os
+import threading
+import time
+
+import httpx
+import jwt
+
+PRODUCTION_HOST = "https://api.push.apple.com"
+SANDBOX_HOST = "https://api.sandbox.push.apple.com"
+
+# APNs reasons meaning "this token is dead, stop sending to it".
+DEAD_TOKEN_REASONS = {"Unregistered", "DeviceTokenNotForTopic", "ExpiredToken"}
 
 
 class APNsService:
-    """Service for sending push notifications via Apple Push Notification Service."""
-    
-    # APNs endpoints
-    APNS_DEVELOPMENT_SERVER = "https://api.sandbox.push.apple.com"
-    APNS_PRODUCTION_SERVER = "https://api.push.apple.com"
-    
     def __init__(self):
-        """Initialize the APNs service with credentials from environment variables."""
-        self.team_id = os.environ.get("APNS_TEAM_ID")
-        self.key_id = os.environ.get("APNS_KEY_ID")
-        self.private_key = os.environ.get("APNS_PRIVATE_KEY")
-        self.bundle_id = os.environ.get("APNS_BUNDLE_ID", "com.tcsm.pantrylink")
-        self.use_sandbox = os.environ.get("APNS_USE_SANDBOX", "true").lower() == "true"
-        
-        # Cache for the JWT token
+        self.key_id = os.environ.get("APNS_KEY_ID", "").strip()
+        self.team_id = os.environ.get("APNS_TEAM_ID", "").strip()
+        self.bundle_id = os.environ.get("APNS_BUNDLE_ID", "com.sambol.pantrylink").strip()
+        self.private_key = self._load_private_key()
+
         self._token = None
-        self._token_expires_at = 0
-    
+        self._token_issued_at = 0
+        self._lock = threading.Lock()
+
+    @staticmethod
+    def _load_private_key():
+        key = os.environ.get("APNS_PRIVATE_KEY", "")
+        path = os.environ.get("APNS_PRIVATE_KEY_PATH", "")
+        if not key and path and os.path.exists(path):
+            with open(path, "r") as f:
+                key = f.read()
+        return key.replace("\\n", "\n").strip()
+
     def is_configured(self):
-        """Check if APNs credentials are configured."""
-        return all([self.team_id, self.key_id, self.private_key])
-    
-    def _get_token(self):
-        """Generate or return cached JWT token for APNs authentication."""
-        current_time = time.time()
-        
-        # Refresh token if expired (tokens are valid for 1 hour, refresh at 50 mins)
-        if self._token is None or current_time >= self._token_expires_at:
-            self._token = self._generate_token()
-            self._token_expires_at = current_time + (50 * 60)  # 50 minutes
-        
-        return self._token
-    
-    def _generate_token(self):
-        """Generate a new JWT token for APNs authentication."""
-        if not self.is_configured():
-            raise ValueError("APNs credentials not configured")
-        
-        # Handle private key - it may come with escaped newlines from env var
-        private_key = self.private_key
-        if "\\n" in private_key:
-            private_key = private_key.replace("\\n", "\n")
-        
-        headers = {
-            "alg": "ES256",
-            "kid": self.key_id,
-        }
-        
-        payload = {
-            "iss": self.team_id,
-            "iat": int(time.time()),
-        }
-        
-        token = jwt.encode(payload, private_key, algorithm="ES256", headers=headers)
-        return token
-    
-    def send_notification(self, device_token, title, body, data=None):
-        """
-        Send a push notification to a single device.
-        
-        Args:
-            device_token: The APNs device token
-            title: Notification title
-            body: Notification body text
-            data: Optional custom data dictionary
-            
-        Returns:
-            tuple: (success: bool, error_message: str or None)
-        """
-        if not self.is_configured():
-            print("APNs not configured - skipping notification")
-            return False, "APNs credentials not configured"
-        
-        try:
-            # Build the notification payload
-            payload = {
-                "aps": {
-                    "alert": {
-                        "title": title,
-                        "body": body,
-                    },
-                    "sound": "default",
-                    "badge": 1,
-                },
-            }
-            
-            # Add custom data if provided
-            if data:
-                payload["data"] = data
-            
-            # Get the appropriate server
-            server = self.APNS_DEVELOPMENT_SERVER if self.use_sandbox else self.APNS_PRODUCTION_SERVER
-            url = f"{server}/3/device/{device_token}"
-            
-            # Set up headers
-            headers = {
-                "authorization": f"bearer {self._get_token()}",
+        return all([self.key_id, self.team_id, self.private_key])
+
+    def _auth_token(self):
+        """Provider JWT. Apple wants it refreshed between 20 and 60 minutes."""
+        with self._lock:
+            if self._token is None or time.time() - self._token_issued_at > 40 * 60:
+                self._token_issued_at = int(time.time())
+                self._token = jwt.encode(
+                    {"iss": self.team_id, "iat": self._token_issued_at},
+                    self.private_key,
+                    algorithm="ES256",
+                    headers={"kid": self.key_id},
+                )
+            return self._token
+
+    def _post(self, client, host, device_token, payload):
+        response = client.post(
+            f"{host}/3/device/{device_token}",
+            json=payload,
+            headers={
+                "authorization": f"bearer {self._auth_token()}",
                 "apns-topic": self.bundle_id,
                 "apns-push-type": "alert",
                 "apns-priority": "10",
-            }
-            
-            # Send the request using HTTP/2
-            with httpx.Client(http2=True) as client:
-                response = client.post(
-                    url,
-                    json=payload,
-                    headers=headers,
-                    timeout=30.0
-                )
-            
-            if response.status_code == 200:
-                print(f"Push notification sent successfully to {device_token[:20]}...")
-                return True, None
-            else:
-                error_msg = f"APNs error {response.status_code}: {response.text}"
-                print(error_msg)
-                return False, error_msg
-                
-        except Exception as e:
-            error_msg = f"Failed to send push notification: {str(e)}"
-            print(error_msg)
-            return False, error_msg
-    
-    def send_bulk_notifications(self, device_tokens, title, body, data=None):
+            },
+        )
+        reason = None
+        if response.status_code != 200:
+            try:
+                reason = response.json().get("reason")
+            except Exception:
+                reason = response.text
+        return response.status_code, reason
+
+    def send_to_all(self, device_tokens, title, body, data=None):
         """
-        Send push notifications to multiple devices.
-        
-        Args:
-            device_tokens: List of APNs device tokens
-            title: Notification title
-            body: Notification body text
-            data: Optional custom data dictionary
-            
-        Returns:
-            dict: {"success_count": int, "failure_count": int, "failures": list}
+        Send one alert to every token. Returns
+        {"sent": int, "failed": int, "dead_tokens": [str]}.
         """
-        results = {
-            "success_count": 0,
-            "failure_count": 0,
-            "failures": [],
-        }
-        
+        results = {"sent": 0, "failed": 0, "dead_tokens": []}
         if not device_tokens:
             return results
-        
-        for token in device_tokens:
-            success, error = self.send_notification(token, title, body, data)
-            if success:
-                results["success_count"] += 1
-            else:
-                results["failure_count"] += 1
-                results["failures"].append({
-                    "token": token[:20] + "..." if len(token) > 20 else token,
-                    "error": error,
-                })
-        
-        print(f"Bulk notification results: {results['success_count']} sent, {results['failure_count']} failed")
+        if not self.is_configured():
+            print("APNs not configured (set APNS_KEY_ID, APNS_TEAM_ID, APNS_PRIVATE_KEY) - skipping")
+            results["failed"] = len(device_tokens)
+            return results
+
+        payload = {
+            "aps": {
+                "alert": {"title": title, "body": body},
+                "sound": "default",
+            }
+        }
+        if data:
+            payload.update(data)
+
+        # One HTTP/2 connection per host, reused for every device.
+        with httpx.Client(http2=True, timeout=15.0) as client:
+            for token in device_tokens:
+                try:
+                    status, reason = self._post(client, PRODUCTION_HOST, token, payload)
+                    if status == 400 and reason == "BadDeviceToken":
+                        # Token is from a debug (sandbox) build.
+                        status, reason = self._post(client, SANDBOX_HOST, token, payload)
+
+                    if status == 200:
+                        results["sent"] += 1
+                        continue
+
+                    results["failed"] += 1
+                    if status == 410 or reason in DEAD_TOKEN_REASONS or reason == "BadDeviceToken":
+                        results["dead_tokens"].append(token)
+                    else:
+                        print(f"APNs error {status} ({reason}) for token {token[:10]}...")
+                except Exception as e:
+                    results["failed"] += 1
+                    print(f"APNs request failed for token {token[:10]}...: {e}")
+
+        print(f"Push results: {results['sent']} sent, {results['failed']} failed, "
+              f"{len(results['dead_tokens'])} dead tokens removed")
         return results
 
 
-# Singleton instance
-_apns_service = None
+_service = None
 
 
 def get_apns_service():
-    """Get the singleton APNs service instance."""
-    global _apns_service
-    if _apns_service is None:
-        _apns_service = APNsService()
-    return _apns_service
+    global _service
+    if _service is None:
+        _service = APNsService()
+    return _service
 
 
-def send_stream_notification(pantry_name, message, device_tokens):
+def notify_stream_post(pantry_name, mongo):
     """
-    Convenience function to send a stream notification to all devices.
-    
-    Args:
-        pantry_name: Name of the pantry making the announcement
-        message: The stream message content
-        device_tokens: List of device tokens to notify
-        
-    Returns:
-        dict: Results of the bulk notification
+    Notify every registered device that a pantry posted an update.
+    Runs in a background thread so posting stays instant for the pantry.
     """
-    service = get_apns_service()
-    
-    title = f"{pantry_name}"
-    body = message
-    
-    # Truncate body if too long (APNs has payload size limits)
-    if len(body) > 200:
-        body = body[:197] + "..."
-    
-    data = {
-        "type": "stream_update",
-        "pantry_name": pantry_name,
-    }
-    
-    return service.send_bulk_notifications(device_tokens, title, body, data)
+    from app.models.device_token import DeviceTokenModel
+
+    def run():
+        try:
+            model = DeviceTokenModel(mongo)
+            tokens = model.get_all_active_tokens()
+            results = get_apns_service().send_to_all(
+                tokens,
+                title="PantryLink",
+                body=f"{pantry_name} posted an update",
+                data={"type": "stream_update", "pantry_name": pantry_name},
+            )
+            for token in results["dead_tokens"]:
+                model.deactivate_token(token)
+        except Exception as e:
+            print(f"Error sending stream notifications: {e}")
+
+    threading.Thread(target=run, daemon=True).start()
