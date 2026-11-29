@@ -32,7 +32,7 @@ struct VolunteerView: View {
     @State var emergency_number: String = ""
 
     // Alert state (also used by the legacy extension in VolunteerViewModel).
-    @State var alert_message = ""
+    @State var alert_message = String(localized: "")
     @State var show_alert = false
 
     var body: some View {
@@ -113,8 +113,8 @@ struct VolunteerContentView: View {
         hasChosenDOB ? nil : "Please choose your date of birth"
     }
     private var emailError: String? {
-        if email.isEmpty { return "Please enter your email address" }
-        if !email.contains("@") || !email.contains(".") { return "Please enter a valid email address, like name@example.com" }
+        if email.isEmpty { return String(localized: "Please enter your email address") }
+        if !email.contains("@") || !email.contains(".") { return String(localized: "Please enter a valid email address, like name@example.com") }
         return nil
     }
     private var phoneError: String? {

@@ -65,8 +65,8 @@ struct PLCard<Content: View>: View {
 // MARK: - Section header
 
 struct PLSectionHeader: View {
-    let title: String
-    var subtitle: String? = nil
+    let title: LocalizedStringKey
+    var subtitle: LocalizedStringKey? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: PL.spacingXS) {
@@ -90,9 +90,9 @@ struct PLSectionHeader: View {
 /// Friendly full-width placeholder for "nothing here" and error situations.
 struct PLEmptyState: View {
     let icon: String
-    let title: String
-    let message: String
-    var actionTitle: String? = nil
+    let title: LocalizedStringKey
+    let message: LocalizedStringKey
+    var actionTitle: LocalizedStringKey? = nil
     var action: (() -> Void)? = nil
 
     var body: some View {
@@ -128,7 +128,7 @@ struct PLEmptyState: View {
 // MARK: - Loading state
 
 struct PLLoadingView: View {
-    var message: String = "Loading..."
+    var message: LocalizedStringKey = "Loading..."
 
     var body: some View {
         VStack(spacing: PL.spacingM) {
@@ -141,7 +141,7 @@ struct PLLoadingView: View {
         .padding(PL.spacingXL)
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(message)
+        .accessibilityLabel(Text(message))
     }
 }
 
@@ -149,7 +149,7 @@ struct PLLoadingView: View {
 
 /// Primary filled button: full width, easy to hit, scales with Dynamic Type.
 struct PLPrimaryButton: View {
-    let title: String
+    let title: LocalizedStringKey
     var systemImage: String? = nil
     var isLoading: Bool = false
     let action: () -> Void
@@ -176,7 +176,7 @@ struct PLPrimaryButton: View {
 
 /// Secondary (outlined) button.
 struct PLSecondaryButton: View {
-    let title: String
+    let title: LocalizedStringKey
     var systemImage: String? = nil
     let action: () -> Void
 
@@ -202,9 +202,9 @@ struct PLSecondaryButton: View {
 /// Text field with an always-visible label above it (placeholder-only fields
 /// are hard to use once you start typing, especially for new users).
 struct PLTextField: View {
-    let label: String
+    let label: LocalizedStringKey
     @Binding var text: String
-    var placeholder: String = ""
+    var placeholder: LocalizedStringKey = ""
     var isSecure: Bool = false
     var keyboard: UIKeyboardType = .default
     var contentType: UITextContentType? = nil
@@ -235,7 +235,7 @@ struct PLTextField: View {
                 RoundedRectangle(cornerRadius: 12)
                     .strokeBorder(Color(.separator), lineWidth: 1)
             )
-            .accessibilityLabel(label)
+            .accessibilityLabel(Text(label))
         }
     }
 }
@@ -253,9 +253,9 @@ struct PLStockLevel: View {
     }
     private var status: (color: Color, icon: String, text: String) {
         switch ratio {
-        case ..<0.25: return (PL.critical, "exclamationmark.circle.fill", "Very low")
-        case ..<0.5: return (PL.low, "exclamationmark.triangle.fill", "Running low")
-        default: return (PL.good, "checkmark.circle.fill", "In stock")
+        case ..<0.25: return (PL.critical, "exclamationmark.circle.fill", String(localized: "Very low"))
+        case ..<0.5: return (PL.low, "exclamationmark.triangle.fill", String(localized: "Running low"))
+        default: return (PL.good, "checkmark.circle.fill", String(localized: "In stock"))
         }
     }
 

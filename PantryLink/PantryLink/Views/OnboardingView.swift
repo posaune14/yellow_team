@@ -11,8 +11,8 @@ import SwiftUI
 struct OnboardingPage: Identifiable {
     let id = UUID()
     let icon: String
-    let title: String
-    let message: String
+    let title: LocalizedStringKey
+    let message: LocalizedStringKey
 }
 
 struct OnboardingView: View {

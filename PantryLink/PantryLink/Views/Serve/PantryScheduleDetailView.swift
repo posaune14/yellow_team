@@ -17,7 +17,7 @@ struct PantryScheduleDetailView: View {
     @State private var isLoading = false
     @State private var loadErrorMessage: String?
     @State private var showAlert = false
-    @State private var alertMessage = ""
+    @State private var alertMessage = String(localized: "")
 
     // Available dates for the custom picker
     @State private var availableDates: [DateOption] = []
@@ -40,7 +40,7 @@ struct PantryScheduleDetailView: View {
 
     private var selectedDateText: String {
         let formatter = DateFormatter()
-        formatter.dateFormat = "EEEE, MMMM d"
+        formatter.setLocalizedDateFormatFromTemplate("EEEEMMMMd")
         return formatter.string(from: selectedDate)
     }
 
@@ -65,7 +65,7 @@ struct PantryScheduleDetailView: View {
                         PLEmptyState(
                             icon: "wifi.exclamationmark",
                             title: "We couldn't load the schedule",
-                            message: loadErrorMessage,
+                            message: LocalizedStringKey(loadErrorMessage),
                             actionTitle: "Try Again",
                             action: { fetchSchedule() }
                         )
@@ -164,7 +164,7 @@ struct PantryScheduleDetailView: View {
 
         guard let url = URL(string: "\(API.baseURL)/pantry/\(pantry._id)/schedule?date=\(dateKey)") else {
             isLoading = false
-            loadErrorMessage = "Something went wrong on our end. Please try again."
+            loadErrorMessage = String(localized: "Something went wrong on our end. Please try again.")
             return
         }
 
@@ -173,7 +173,7 @@ struct PantryScheduleDetailView: View {
 
             guard let data = data, error == nil else {
                 DispatchQueue.main.async {
-                    self.loadErrorMessage = "Please check your internet connection, then tap Try Again."
+                    self.loadErrorMessage = String(localized: "Please check your internet connection, then tap Try Again.")
                 }
                 return
             }
@@ -230,7 +230,7 @@ struct PantryScheduleDetailView: View {
               let firstName = userManager.currentUser?.first_name,
               let lastName = userManager.currentUser?.last_name,
               let email = userManager.currentUser?.email else {
-            alertMessage = "User information not available"
+            alertMessage = String(localized: "User information not available")
             showAlert = true
             return
         }
@@ -238,7 +238,7 @@ struct PantryScheduleDetailView: View {
         // Check if already in this shift
         if let shift = scheduleData.shifts.first(where: { $0.id == shiftId }),
            shift.volunteers.contains(where: { $0.username?.lowercased() == username.lowercased() }) {
-            alertMessage = "You're already signed up for this shift"
+            alertMessage = String(localized: "You're already signed up for this shift")
             showAlert = true
             return
         }
@@ -246,7 +246,7 @@ struct PantryScheduleDetailView: View {
         // Check for conflicts at other pantries
         checkConflict { conflict in
             if let conflict = conflict, conflict.scheduled, let pantryName = conflict.pantry_name {
-                self.alertMessage = "You're already scheduled at \(pantryName) on this day. You can only volunteer at one pantry per day."
+                self.alertMessage = String(localized: "You're already scheduled at \(pantryName) on this day. You can only volunteer at one pantry per day.")
                 self.showAlert = true
                 return
             }
@@ -258,7 +258,7 @@ struct PantryScheduleDetailView: View {
             let isInGeneral = self.scheduleData.general_volunteers.contains { $0.username?.lowercased() == username.lowercased() }
 
             if isInOtherShift || isInGeneral {
-                self.alertMessage = "You're already signed up for this day. Remove yourself first before switching."
+                self.alertMessage = String(localized: "You're already signed up for this day. Remove yourself first before switching.")
                 self.showAlert = true
                 return
             }
@@ -312,14 +312,14 @@ struct PantryScheduleDetailView: View {
               let firstName = userManager.currentUser?.first_name,
               let lastName = userManager.currentUser?.last_name,
               let email = userManager.currentUser?.email else {
-            alertMessage = "User information not available"
+            alertMessage = String(localized: "User information not available")
             showAlert = true
             return
         }
 
         // Check if already in general
         if scheduleData.general_volunteers.contains(where: { $0.username?.lowercased() == username.lowercased() }) {
-            alertMessage = "You're already signed up as a general volunteer"
+            alertMessage = String(localized: "You're already signed up as a general volunteer")
             showAlert = true
             return
         }
@@ -327,7 +327,7 @@ struct PantryScheduleDetailView: View {
         // Check for conflicts
         checkConflict { conflict in
             if let conflict = conflict, conflict.scheduled, let pantryName = conflict.pantry_name {
-                self.alertMessage = "You're already scheduled at \(pantryName) on this day. You can only volunteer at one pantry per day."
+                self.alertMessage = String(localized: "You're already scheduled at \(pantryName) on this day. You can only volunteer at one pantry per day.")
                 self.showAlert = true
                 return
             }
@@ -338,7 +338,7 @@ struct PantryScheduleDetailView: View {
             }
 
             if isInShift {
-                self.alertMessage = "You're already signed up for a shift. Remove yourself first before switching to general."
+                self.alertMessage = String(localized: "You're already signed up for a shift. Remove yourself first before switching to general.")
                 self.showAlert = true
                 return
             }
@@ -398,20 +398,20 @@ struct PantryScheduleDetailView: View {
             URLSession.shared.dataTask(with: request) { data, response, error in
                 DispatchQueue.main.async {
                     if let error = error {
-                        self.alertMessage = "We couldn't save your change: \(error.localizedDescription). Please try again."
+                        self.alertMessage = String(localized: "We couldn't save your change: \(error.localizedDescription). Please try again.")
                         self.showAlert = true
                     } else if let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 {
-                        self.alertMessage = "All set! Your schedule has been updated."
+                        self.alertMessage = String(localized: "All set! Your schedule has been updated.")
                         self.showAlert = true
                         self.fetchSchedule()
                     } else {
-                        self.alertMessage = "We couldn't save your change. Please check your connection and try again."
+                        self.alertMessage = String(localized: "We couldn't save your change. Please check your connection and try again.")
                         self.showAlert = true
                     }
                 }
             }.resume()
         } catch {
-            alertMessage = "We couldn't save your change. Please try again."
+            alertMessage = String(localized: "We couldn't save your change. Please try again.")
             showAlert = true
         }
     }
@@ -429,12 +429,12 @@ struct DateOption: Identifiable {
     var dayText: String {
         let calendar = Calendar.current
         if calendar.isDateInToday(date) {
-            return "Today"
+            return String(localized: "Today")
         } else if calendar.isDateInTomorrow(date) {
-            return "Tomorrow"
+            return String(localized: "Tomorrow")
         } else {
             let formatter = DateFormatter()
-            formatter.dateFormat = "EEEE"
+            formatter.setLocalizedDateFormatFromTemplate("EEEE")
             return formatter.string(from: date)
         }
     }
@@ -442,14 +442,14 @@ struct DateOption: Identifiable {
     /// Short date, e.g. "Mar 4".
     var shortDateText: String {
         let formatter = DateFormatter()
-        formatter.dateFormat = "MMM d"
+        formatter.setLocalizedDateFormatFromTemplate("MMMd")
         return formatter.string(from: date)
     }
 
     /// Full date read aloud by VoiceOver, e.g. "Tuesday, March 4".
     var fullDateText: String {
         let formatter = DateFormatter()
-        formatter.dateFormat = "EEEE, MMMM d"
+        formatter.setLocalizedDateFormatFromTemplate("EEEEMMMMd")
         return formatter.string(from: date)
     }
 }

@@ -59,7 +59,7 @@ extension VolunteerContentView {
                 data, response, error in
                 if let error = error{
                     DispatchQueue.main.async {
-                        self.alert_message = "Failed to send feedback: \(error.localizedDescription)"
+                        self.alert_message = String(localized: "Failed to send feedback: \(error.localizedDescription)")
                         self.show_alert = true
                     }
                     return
@@ -67,7 +67,7 @@ extension VolunteerContentView {
                 
                 guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 201 else {
                     DispatchQueue.main.async {
-                        self.alert_message = "Failed with status code: \((response as? HTTPURLResponse)?.statusCode ?? -1)"
+                        self.alert_message = String(localized: "Failed with status code: \((response as? HTTPURLResponse)?.statusCode ?? -1)")
                         self.show_alert = true
                     }
                     return
@@ -83,7 +83,7 @@ extension VolunteerContentView {
         
         catch{
             DispatchQueue.main.async {
-                self.alert_message = "Error uploading volunteer data"
+                self.alert_message = String(localized: "Error uploading volunteer data")
                 self.show_alert = true
             }
         }
@@ -109,7 +109,7 @@ extension VolunteerView {
                 data, response, error in
                 if let error = error{
                     DispatchQueue.main.async {
-                        self.alert_message = "Failed to send feedback: \(error.localizedDescription)"
+                        self.alert_message = String(localized: "Failed to send feedback: \(error.localizedDescription)")
                         self.show_alert = true
                     }
                     return
@@ -117,7 +117,7 @@ extension VolunteerView {
                 
                 guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 201 else {
                     DispatchQueue.main.async {
-                        self.alert_message = "Failed with status code: \((response as? HTTPURLResponse)?.statusCode ?? -1)"
+                        self.alert_message = String(localized: "Failed with status code: \((response as? HTTPURLResponse)?.statusCode ?? -1)")
                         self.show_alert = true
                     }
                     return
@@ -125,7 +125,7 @@ extension VolunteerView {
                 
                 // Success - for legacy view, just show a message
                 DispatchQueue.main.async {
-                    self.alert_message = "Thank you! Your volunteer application has been successfully submitted."
+                    self.alert_message = String(localized: "Thank you! Your volunteer application has been successfully submitted.")
                     self.show_alert = true
                 }
                 
@@ -134,7 +134,7 @@ extension VolunteerView {
         
         catch{
             DispatchQueue.main.async {
-                self.alert_message = "Error uploading volunteer data"
+                self.alert_message = String(localized: "Error uploading volunteer data")
                 self.show_alert = true
             }
         }

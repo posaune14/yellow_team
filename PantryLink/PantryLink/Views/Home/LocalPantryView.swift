@@ -179,7 +179,7 @@ struct LocalPantryView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                             .allowsHitTesting(false)
 
-                        Text(pantry.name ?? "Unknown Pantry")
+                        Text(pantry.name ?? String(localized: "Unknown Pantry"))
                             .font(.headline)
                             .foregroundStyle(.primary)
                             .multilineTextAlignment(.leading)
@@ -224,7 +224,7 @@ struct LocalPantryView: View {
         let userCLLocation = CLLocation(latitude: userLocation.latitude, longitude: userLocation.longitude)
         let distance = pantryLocation.distance(from: userCLLocation)
         let distanceInMiles = distance * 0.000621371
-        return String(format: "%.1f miles away", distanceInMiles)
+        return String(localized: "\(distanceInMiles, specifier: "%.1f") miles away")
     }
 
     // Open the app's page in the Settings app so the user can allow location

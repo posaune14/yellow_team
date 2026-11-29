@@ -218,7 +218,7 @@ struct SearchPantryView: View {
                                 if !searchText.isEmpty {
                                     let totalResults = filteredPantryLinkPantries.count + filteredGoogleSheetPantries.count
                                         + nearbyPantryLinkPantries.count + nearbyGoogleSheetPantries.count
-                                    Text("\(totalResults) result\(totalResults == 1 ? "" : "s") found")
+                                    Text("\(totalResults) results found")
                                         .font(.subheadline)
                                         .foregroundStyle(.secondary)
                                 }
@@ -478,7 +478,7 @@ struct PantrySearchCard: View {
                             .font(.caption)
                             .foregroundStyle(PL.good)
                             .accessibilityHidden(true)
-                        Text("Has \(matchingItems.count) matching item\(matchingItems.count == 1 ? "" : "s")")
+                        Text("Has \(matchingItems.count) matching items")
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(PL.good)
                         Spacer()
@@ -502,7 +502,7 @@ struct BasicPantryCard: View {
                 VStack(alignment: .leading, spacing: PL.spacingS) {
                     HStack(alignment: .top, spacing: PL.spacingS) {
                         VStack(alignment: .leading, spacing: PL.spacingXS) {
-                            Text(mapItem.name ?? "Unknown Pantry")
+                            Text(mapItem.name ?? String(localized: "Unknown Pantry"))
                                 .font(.headline)
                                 .foregroundStyle(.primary)
                                 .multilineTextAlignment(.leading)
@@ -588,7 +588,7 @@ struct BasicPantryPopUpView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: PL.spacingM) {
                     // Name
-                    Text(mapItem.name ?? "Unknown Pantry")
+                    Text(mapItem.name ?? String(localized: "Unknown Pantry"))
                         .font(.title2.bold())
                         .foregroundStyle(.primary)
 

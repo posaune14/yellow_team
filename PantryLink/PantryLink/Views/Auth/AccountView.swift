@@ -100,12 +100,12 @@ struct AccountView: View {
         }
     }
 
-    private func infoRow(label: String, value: String?) -> some View {
+    private func infoRow(label: LocalizedStringKey, value: String?) -> some View {
         VStack(alignment: .leading, spacing: PL.spacingXS) {
             Text(label)
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.secondary)
-            Text((value?.isEmpty == false ? value! : "Not provided"))
+            Text((value?.isEmpty == false ? value! : String(localized: "Not provided")))
                 .font(.body)
                 .foregroundStyle(.primary)
         }

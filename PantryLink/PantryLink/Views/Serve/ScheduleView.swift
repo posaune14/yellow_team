@@ -52,7 +52,7 @@ struct ScheduleView: View {
                         PLEmptyState(
                             icon: "wifi.exclamationmark",
                             title: "We couldn't load the pantries",
-                            message: loadErrorMessage,
+                            message: LocalizedStringKey(loadErrorMessage),
                             actionTitle: "Try Again",
                             action: { fetchPantries() }
                         )
@@ -100,7 +100,7 @@ struct ScheduleView: View {
 
         guard let url = URL(string: "\(API.baseURL)/pantry/") else {
             isLoading = false
-            loadErrorMessage = "Something went wrong on our end. Please try again."
+            loadErrorMessage = String(localized: "Something went wrong on our end. Please try again.")
             return
         }
 
@@ -109,7 +109,7 @@ struct ScheduleView: View {
 
             guard let data = data, error == nil else {
                 DispatchQueue.main.async {
-                    self.loadErrorMessage = "Please check your internet connection, then tap Try Again."
+                    self.loadErrorMessage = String(localized: "Please check your internet connection, then tap Try Again.")
                 }
                 return
             }
@@ -128,7 +128,7 @@ struct ScheduleView: View {
                 }
             } catch {
                 DispatchQueue.main.async {
-                    self.loadErrorMessage = "We had trouble reading the pantry list. Please try again."
+                    self.loadErrorMessage = String(localized: "We had trouble reading the pantry list. Please try again.")
                 }
             }
         }.resume()
@@ -219,14 +219,14 @@ struct WeekScheduleCard: View {
         guard let date = dateFormatter.date(from: item.date) else { return item.date }
 
         let displayFormatter = DateFormatter()
-        displayFormatter.dateFormat = "EEEE, MMMM d"
+        displayFormatter.setLocalizedDateFormatFromTemplate("EEEEMMMMd")
         let fullDate = displayFormatter.string(from: date)
 
         let calendar = Calendar.current
         if calendar.isDateInToday(date) {
-            return "Today - \(fullDate)"
+            return String(localized: "Today - \(fullDate)")
         } else if calendar.isDateInTomorrow(date) {
-            return "Tomorrow - \(fullDate)"
+            return String(localized: "Tomorrow - \(fullDate)")
         } else {
             return fullDate
         }
