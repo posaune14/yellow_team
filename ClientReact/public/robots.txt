@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /dashboard
 
-Sitemap: https://pantrylink.org/sitemap.xml
+Sitemap: https://www.pantrylink.net/sitemap.xml
