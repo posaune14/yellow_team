@@ -1,89 +1,48 @@
-//
-//  OnboardingView.swift
-//  PantryLink
-//
-//  First-launch tour. Written for people who are not comfortable with
-//  technology: one idea per page, large text, one clearly-labeled button.
-//
-
 import SwiftUI
 
-struct OnboardingPage: Identifiable {
-    let id = UUID()
-    let icon: String
-    let title: LocalizedStringKey
-    let message: LocalizedStringKey
-}
-
+/// Shown once. One idea per page, large text, one clearly labeled button.
 struct OnboardingView: View {
-    @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
+    let onFinish: () -> Void
+
+    @EnvironmentObject private var alerts: AlertSettings
     @State private var pageIndex = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private let pages: [OnboardingPage] = [
-        OnboardingPage(
-            icon: "heart.fill",
-            title: "Welcome to PantryLink",
-            message: "PantryLink helps you find free food near you and stay connected with your local food pantries."
-        ),
-        OnboardingPage(
+    private struct Page {
+        let icon: String
+        let title: LocalizedStringKey
+        let message: LocalizedStringKey
+    }
+
+    private let pages = [
+        Page(
             icon: "mappin.and.ellipse",
-            title: "Find Pantries Near You",
-            message: "The Home tab shows food pantries close to you, with directions and phone numbers. We'll ask to use your location so we can find the closest ones."
+            title: "Find food near you",
+            message: "See the food pantries closest to you, with directions and phone numbers. We'll ask to use your location to find them."
         ),
-        OnboardingPage(
-            icon: "cube.box.fill",
-            title: "See What Food Is Available",
-            message: "The Stock tab shows what food each pantry has right now, so you don't make a trip for nothing."
+        Page(
+            icon: "heart.fill",
+            title: "Save your pantries",
+            message: "Tap the heart on a pantry to save it. You don't need an account."
         ),
-        OnboardingPage(
-            icon: "hand.raised.fill",
-            title: "Lend a Hand",
-            message: "Want to help? The Serve tab lets you sign up to volunteer at a pantry near you."
+        Page(
+            icon: "bell.fill",
+            title: "Know when there's news",
+            message: "Get an alert when a pantry you saved, or one within 10 miles, posts an update. You can turn alerts off at any time."
         ),
     ]
 
     private var isLastPage: Bool { pageIndex == pages.count - 1 }
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack {
-                Spacer()
-                if !isLastPage {
-                    Button("Skip") {
-                        hasCompletedOnboarding = true
-                    }
-                    .font(.body)
-                    .padding(PL.spacingM)
-                    .accessibilityHint("Skips the tour and opens the app")
-                }
-            }
-
+        VStack(spacing: PL.spacingL) {
             TabView(selection: $pageIndex) {
-                ForEach(Array(pages.enumerated()), id: \.offset) { index, page in
-                    VStack(spacing: PL.spacingL) {
-                        Image(systemName: page.icon)
-                            .font(.system(size: 72))
-                            .foregroundStyle(PL.accent)
-                            .accessibilityHidden(true)
-                        Text(page.title)
-                            .font(.largeTitle.bold())
-                            .multilineTextAlignment(.center)
-                        Text(page.message)
-                            .font(.title3)
-                            .foregroundStyle(.secondary)
-                            .multilineTextAlignment(.center)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .padding(.horizontal, PL.spacingXL)
-                    .tag(index)
-                    .accessibilityElement(children: .combine)
+                ForEach(pages.indices, id: \.self) { index in
+                    pageView(pages[index]).tag(index)
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
-            .animation(reduceMotion ? nil : .default, value: pageIndex)
 
-            // Custom page dots that VoiceOver can announce.
             HStack(spacing: PL.spacingS) {
                 ForEach(pages.indices, id: \.self) { index in
                     Circle()
@@ -93,24 +52,51 @@ struct OnboardingView: View {
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Page \(pageIndex + 1) of \(pages.count)")
-            .padding(.bottom, PL.spacingL)
 
-            PLPrimaryButton(title: isLastPage ? "Get Started" : "Next") {
-                if isLastPage {
-                    hasCompletedOnboarding = true
-                } else if reduceMotion {
-                    pageIndex += 1
-                } else {
-                    withAnimation { pageIndex += 1 }
-                }
-            }
-            .padding(.horizontal, PL.spacingXL)
-            .padding(.bottom, PL.spacingXL)
+            PLPrimaryButton(title: isLastPage ? "Get Started" : "Next", action: advance)
+                .frame(maxWidth: 500)
+                .padding(.horizontal, PL.spacingXL)
+                .padding(.bottom, PL.spacingXL)
         }
         .background(PL.background.ignoresSafeArea())
+    }
+
+    private func pageView(_ page: Page) -> some View {
+        ScrollView {
+            VStack(spacing: PL.spacingL) {
+                Image(systemName: page.icon)
+                    .font(.system(size: 72))
+                    .foregroundStyle(PL.accent)
+                    .accessibilityHidden(true)
+                Text(page.title)
+                    .font(.largeTitle.bold())
+                Text(page.message)
+                    .font(.title3)
+                    .foregroundStyle(.secondary)
+            }
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, PL.spacingXL)
+            .frame(maxWidth: 600)
+            .frame(maxWidth: .infinity)
+            .containerRelativeFrame(.vertical) { height, _ in height }
+            .accessibilityElement(children: .combine)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+    }
+
+    private func advance() {
+        if isLastPage {
+            Task {
+                await alerts.requestPermission()
+                onFinish()
+            }
+        } else {
+            withAnimation(reduceMotion ? nil : .default) { pageIndex += 1 }
+        }
     }
 }
 
 #Preview {
-    OnboardingView()
+    OnboardingView(onFinish: {})
+        .environmentObject(AlertSettings.shared)
 }

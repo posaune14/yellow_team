@@ -33,13 +33,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "We need your location to show you nearby food pantries sorted by distance."
+            "value" : "We use your location to show nearby food pantries and to alert you when one within 10 miles posts an update."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Necesitamos tu ubicación para mostrarte las despensas de alimentos cercanas, ordenadas por distancia."
+            "value" : "Usamos tu ubicación para mostrarte despensas de alimentos cercanas y avisarte cuando una a menos de 10 millas publique una novedad."
           }
         }
       }
