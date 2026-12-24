@@ -2,7 +2,7 @@
 
 Find food pantries near you, and get an alert when one posts an update.
 
-[Website](https://pantrylink.org) · [App Store](https://apps.apple.com/us/app/pantrylink/id6754800608)
+[Website](https://www.pantrylink.net) · [App Store](https://apps.apple.com/us/app/pantrylink/id6754800608)
 
 Winner of the 2025 Congressional App Challenge for New Jersey's 12th District.
 

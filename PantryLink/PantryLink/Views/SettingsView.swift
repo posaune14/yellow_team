@@ -23,7 +23,7 @@ struct SettingsView: View {
             }
 
             Section("About") {
-                Link("Privacy Policy", destination: URL(string: "https://pantrylink.org/privacy")!)
+                Link("Privacy Policy", destination: URL(string: "https://www.pantrylink.net/privacy")!)
                 Link("Congressional App Challenge winner, 2025", destination: URL(string: "https://congressionalappchallenge.us")!)
             }
 
