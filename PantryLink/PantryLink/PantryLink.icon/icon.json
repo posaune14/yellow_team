@@ -1,0 +1,120 @@
+{
+  "fill" : {
+    "linear-gradient" : [
+      "display-p3:0.56055,0.51855,0.50537,1.00000",
+      "display-p3:0.99902,0.97949,0.93506,1.00000"
+    ]
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "fill" : {
+            "solid" : "extended-gray:1.00000,1.00000"
+          },
+          "glass" : true,
+          "image-name" : "chain-svgrepo-com.svg",
+          "name" : "chain-svgrepo-com",
+          "position" : {
+            "scale" : 1.5,
+            "translation-in-points" : [
+              1.0248027138004545e-07,
+              -28.571428785714374
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "srgb:0.00000,0.53333,1.00000,0.00000"
+          },
+          "glass" : true,
+          "hidden" : false,
+          "image-name" : "chain-svgrepo-com.svg",
+          "name" : "chain-svgrepo-com",
+          "position" : {
+            "scale" : 1.65,
+            "translation-in-points" : [
+              1.0248027138004545e-07,
+              -28.571428785714374
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "srgb:0.00000,0.53333,1.00000,0.00000"
+          },
+          "glass" : true,
+          "image-name" : "chain-svgrepo-com.svg",
+          "name" : "chain-svgrepo-com",
+          "position" : {
+            "scale" : 1.8,
+            "translation-in-points" : [
+              1.0248027138004545e-07,
+              -28.571428785714374
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "srgb:0.00000,0.53333,1.00000,0.00000"
+          },
+          "glass" : true,
+          "image-name" : "chain-svgrepo-com.svg",
+          "name" : "chain-svgrepo-com",
+          "position" : {
+            "scale" : 1.95,
+            "translation-in-points" : [
+              1.0248027138004545e-07,
+              -28.571428785714374
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "srgb:0.00000,0.53333,1.00000,0.00000"
+          },
+          "glass" : true,
+          "image-name" : "chain-svgrepo-com.svg",
+          "name" : "chain-svgrepo-com",
+          "position" : {
+            "scale" : 2.1,
+            "translation-in-points" : [
+              1.0248027138004545e-07,
+              -28.571428785714374
+            ]
+          }
+        },
+        {
+          "fill" : {
+            "solid" : "srgb:0.00000,0.53333,1.00000,0.00000"
+          },
+          "glass" : true,
+          "hidden" : false,
+          "image-name" : "chain-svgrepo-com.svg",
+          "name" : "chain-svgrepo-com",
+          "position" : {
+            "scale" : 2.25,
+            "translation-in-points" : [
+              1.0248027138004545e-07,
+              -28.571428785714374
+            ]
+          }
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.3
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}

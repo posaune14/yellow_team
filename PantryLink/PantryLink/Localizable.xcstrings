@@ -1,0 +1,2885 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "": {
+      "shouldTranslate": false
+    },
+    "%.1f miles away": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a %.1f millas"
+          }
+        }
+      }
+    },
+    "%@\n%@, %@ %@": {
+      "shouldTranslate": false
+    },
+    "%@, %@": {
+      "shouldTranslate": false
+    },
+    "%@: %lld of %lld available": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$lld de %3$lld disponibles"
+          }
+        }
+      }
+    },
+    "%lld items listed": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item listed"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items listed"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld artículo publicado"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld artículos publicados"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld de %2$lld"
+          }
+        }
+      }
+    },
+    "%lld results found": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld result found"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld results found"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld resultado encontrado"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld resultados encontrados"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "(555) 123-4567": {
+      "shouldTranslate": false
+    },
+    "(555)555-5555": {
+      "shouldTranslate": false
+    },
+    "(You)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(Tú)"
+          }
+        }
+      }
+    },
+    "12345": {
+      "shouldTranslate": false
+    },
+    "About You": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobre ti"
+          }
+        }
+      }
+    },
+    "About you": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobre ti"
+          }
+        }
+      }
+    },
+    "Accepting volunteers": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acepta voluntarios"
+          }
+        }
+      }
+    },
+    "Account": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuenta"
+          }
+        }
+      }
+    },
+    "Account Deleted": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuenta eliminada"
+          }
+        }
+      }
+    },
+    "Address": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dirección"
+          }
+        }
+      }
+    },
+    "All pantries": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas las despensas"
+          }
+        }
+      }
+    },
+    "All set! Your schedule has been updated.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Listo! Tu horario se ha actualizado."
+          }
+        }
+      }
+    },
+    "Announcements": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anuncios"
+          }
+        }
+      }
+    },
+    "Are you sure?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Estás seguro?"
+          }
+        }
+      }
+    },
+    "Availability (required)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disponibilidad (obligatorio)"
+          }
+        }
+      }
+    },
+    "Become a Volunteer": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazte voluntario"
+          }
+        }
+      }
+    },
+    "Become a Volunteer First": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primero hazte voluntario"
+          }
+        }
+      }
+    },
+    "Call %@ at %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llamar a %1$@ al %2$@"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        }
+      }
+    },
+    "Checking your volunteer account...": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificando tu cuenta de voluntario..."
+          }
+        }
+      }
+    },
+    "Clear Search": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar búsqueda"
+          }
+        }
+      }
+    },
+    "Clear search": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar búsqueda"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar"
+          }
+        }
+      }
+    },
+    "Common roles: Food Distribution, Sorting and Packing, Delivery, Admin Support, Fundraising, Cleaning - or anything else you enjoy.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Funciones comunes: distribución de alimentos, clasificación y empaque, entregas, apoyo administrativo, recaudación de fondos, limpieza, o cualquier otra cosa que disfrutes."
+          }
+        }
+      }
+    },
+    "Contact Name (required)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre del contacto (obligatorio)"
+          }
+        }
+      }
+    },
+    "Contact Phone (required)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teléfono del contacto (obligatorio)"
+          }
+        }
+      }
+    },
+    "Continue without an account": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar sin cuenta"
+          }
+        }
+      }
+    },
+    "Create Account": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crear cuenta"
+          }
+        }
+      }
+    },
+    "Create an Account": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crear una cuenta"
+          }
+        }
+      }
+    },
+    "Create an account": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crear una cuenta"
+          }
+        }
+      }
+    },
+    "Create your account": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea tu cuenta"
+          }
+        }
+      }
+    },
+    "Credits": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créditos"
+          }
+        }
+      }
+    },
+    "Date of Birth": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fecha de nacimiento"
+          }
+        }
+      }
+    },
+    "Date of Birth (required)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fecha de nacimiento (obligatorio)"
+          }
+        }
+      }
+    },
+    "Delete My Account": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar mi cuenta"
+          }
+        }
+      }
+    },
+    "Delete account": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar cuenta"
+          }
+        }
+      }
+    },
+    "Deleting your account is permanent. Your saved information will be removed and can't be brought back.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar tu cuenta es permanente. Tu información guardada se borrará y no se podrá recuperar."
+          }
+        }
+      }
+    },
+    "Deleting your account...": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminando tu cuenta..."
+          }
+        }
+      }
+    },
+    "Donate": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Donar"
+          }
+        }
+      }
+    },
+    "Donations": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Donaciones"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listo"
+          }
+        }
+      }
+    },
+    "Email": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correo electrónico"
+          }
+        }
+      }
+    },
+    "Email %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar correo a %@"
+          }
+        }
+      }
+    },
+    "Email (required)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correo electrónico (obligatorio)"
+          }
+        }
+      }
+    },
+    "Emergency Contact": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contacto de emergencia"
+          }
+        }
+      }
+    },
+    "Error uploading volunteer data": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error al enviar los datos de voluntario"
+          }
+        }
+      }
+    },
+    "Failed to send feedback: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo enviar: %@"
+          }
+        }
+      }
+    },
+    "Failed with status code: %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falló con el código de estado: %lld"
+          }
+        }
+      }
+    },
+    "Find Pantries Near You": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encuentra despensas cerca de ti"
+          }
+        }
+      }
+    },
+    "Find Pantries in Maps": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar despensas en Mapas"
+          }
+        }
+      }
+    },
+    "Find food pantries close to home.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encuentra despensas de alimentos cerca de casa."
+          }
+        }
+      }
+    },
+    "Find food pantries near you and see what they have today.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encuentra despensas de alimentos cerca de ti y mira lo que tienen hoy."
+          }
+        }
+      }
+    },
+    "Finding pantries near you...": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando despensas cerca de ti..."
+          }
+        }
+      }
+    },
+    "Finding your location...": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando tu ubicación..."
+          }
+        }
+      }
+    },
+    "First Name (required)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre (obligatorio)"
+          }
+        }
+      }
+    },
+    "First name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre"
+          }
+        }
+      }
+    },
+    "First name (required)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre (obligatorio)"
+          }
+        }
+      }
+    },
+    "Food pantries rely on volunteers for sorting, packing, deliveries, and more. Fill out this short form so pantries know who you are and how to reach you. All fields are required.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las despensas de alimentos dependen de voluntarios para clasificar, empacar, hacer entregas y más. Completa este breve formulario para que las despensas sepan quién eres y cómo contactarte. Todos los campos son obligatorios."
+          }
+        }
+      }
+    },
+    "For example: Delivery, Sorting": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por ejemplo: entregas, clasificación"
+          }
+        }
+      }
+    },
+    "For example: Johnson": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por ejemplo: García"
+          }
+        }
+      }
+    },
+    "For example: Mary": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por ejemplo: María"
+          }
+        }
+      }
+    },
+    "For example: Weekdays 9 AM to 5 PM": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por ejemplo: entre semana de 9 a. m. a 5 p. m."
+          }
+        }
+      }
+    },
+    "Full name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre completo"
+          }
+        }
+      }
+    },
+    "General Volunteers": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voluntarios generales"
+          }
+        }
+      }
+    },
+    "Get Directions": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo llegar"
+          }
+        }
+      }
+    },
+    "Get Started": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comenzar"
+          }
+        }
+      }
+    },
+    "Get directions to %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo llegar a %@"
+          }
+        }
+      }
+    },
+    "Give your time at a nearby food pantry. New here? Start by signing up.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dona tu tiempo en una despensa de alimentos cercana. ¿Eres nuevo? Empieza registrándote."
+          }
+        }
+      }
+    },
+    "Good news - you already have a volunteer account. Use \"My Volunteer Schedule\" to see available shifts and sign up.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buenas noticias: ya tienes una cuenta de voluntario. Usa \"Mi horario de voluntario\" para ver los turnos disponibles e inscribirte."
+          }
+        }
+      }
+    },
+    "Good news - you already have a volunteer account. Visit the volunteer schedule page to see available shifts.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buenas noticias: ya tienes una cuenta de voluntario. Visita la página del horario de voluntarios para ver los turnos disponibles."
+          }
+        }
+      }
+    },
+    "Has %lld matching items": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Has %lld matching item"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Has %lld matching items"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tiene %lld artículo que coincide"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tiene %lld artículos que coinciden"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Help out anytime during the day - no set shift": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayuda en cualquier momento del día, sin turno fijo"
+          }
+        }
+      }
+    },
+    "Help stock the shelves": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayuda a llenar los estantes"
+          }
+        }
+      }
+    },
+    "Home": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicio"
+          }
+        }
+      }
+    },
+    "How You'd Like to Help": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo te gustaría ayudar"
+          }
+        }
+      }
+    },
+    "How to Reach You": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo contactarte"
+          }
+        }
+      }
+    },
+    "I already have an account": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya tengo una cuenta"
+          }
+        }
+      }
+    },
+    "In stock": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disponible"
+          }
+        }
+      }
+    },
+    "It only takes a minute. We'll use this to save your favorite pantries.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo toma un minuto. Lo usaremos para guardar tus despensas favoritas."
+          }
+        }
+      }
+    },
+    "Join This Shift": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unirme a este turno"
+          }
+        }
+      }
+    },
+    "Join as General Volunteer": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unirme como voluntario general"
+          }
+        }
+      }
+    },
+    "Joshua Sambol": {
+      "shouldTranslate": false
+    },
+    "Just browsing? You can look up pantries and their food without an account.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Solo estás mirando? Puedes buscar despensas y sus alimentos sin una cuenta."
+          }
+        }
+      }
+    },
+    "Last Name (required)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apellido (obligatorio)"
+          }
+        }
+      }
+    },
+    "Last name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apellido"
+          }
+        }
+      }
+    },
+    "Last name (required)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apellido (obligatorio)"
+          }
+        }
+      }
+    },
+    "Leave General Volunteering": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dejar el voluntariado general"
+          }
+        }
+      }
+    },
+    "Leave This Shift": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dejar este turno"
+          }
+        }
+      }
+    },
+    "Lend a Hand": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Echa una mano"
+          }
+        }
+      }
+    },
+    "Loading announcements...": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cargando anuncios..."
+          }
+        }
+      }
+    },
+    "Loading donation needs...": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cargando necesidades de donación..."
+          }
+        }
+      }
+    },
+    "Loading pantries...": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cargando despensas..."
+          }
+        }
+      }
+    },
+    "Loading the schedule...": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cargando el horario..."
+          }
+        }
+      }
+    },
+    "Loading...": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cargando..."
+          }
+        }
+      }
+    },
+    "Location is turned off": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La ubicación está desactivada"
+          }
+        }
+      }
+    },
+    "Login details": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos de inicio de sesión"
+          }
+        }
+      }
+    },
+    "Looking for pantries near you...": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando despensas cerca de ti..."
+          }
+        }
+      }
+    },
+    "Looking for pantries nearby...": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando despensas cercanas..."
+          }
+        }
+      }
+    },
+    "Made with ❤️ by the Yellow Team": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hecho con ❤️ por el Yellow Team"
+          }
+        }
+      }
+    },
+    "Make a Donation": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hacer una donación"
+          }
+        }
+      }
+    },
+    "Map showing the pantry's location": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapa con la ubicación de la despensa"
+          }
+        }
+      }
+    },
+    "Michael Youtz": {
+      "shouldTranslate": false
+    },
+    "More info": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más información"
+          }
+        }
+      }
+    },
+    "Most needed items": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artículos más necesarios"
+          }
+        }
+      }
+    },
+    "My Volunteer Schedule": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mi horario de voluntario"
+          }
+        }
+      }
+    },
+    "Naisha Singh": {
+      "shouldTranslate": false
+    },
+    "New to PantryLink?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eres nuevo en PantryLink?"
+          }
+        }
+      }
+    },
+    "Next": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguiente"
+          }
+        }
+      }
+    },
+    "Nippur Bhavsar": {
+      "shouldTranslate": false
+    },
+    "No announcements yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay anuncios"
+          }
+        }
+      }
+    },
+    "No announcements yet — check back soon.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay anuncios. Vuelve pronto."
+          }
+        }
+      }
+    },
+    "No donation needs right now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay necesidades de donación por ahora"
+          }
+        }
+      }
+    },
+    "No food list yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay lista de alimentos"
+          }
+        }
+      }
+    },
+    "No general volunteers yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay voluntarios generales"
+          }
+        }
+      }
+    },
+    "No items match": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ningún artículo coincide"
+          }
+        }
+      }
+    },
+    "No pantries are available right now. Please check back soon.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay despensas disponibles por ahora. Vuelve pronto."
+          }
+        }
+      }
+    },
+    "No pantries are sharing their food stock right now. Please check back soon.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguna despensa está compartiendo su inventario por ahora. Vuelve pronto."
+          }
+        }
+      }
+    },
+    "No pantries yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay despensas"
+          }
+        }
+      }
+    },
+    "No shifts on this day yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay turnos este día"
+          }
+        }
+      }
+    },
+    "No volunteers yet - be the first!": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay voluntarios. ¡Sé el primero!"
+          }
+        }
+      }
+    },
+    "Not Now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora no"
+          }
+        }
+      }
+    },
+    "Not accepting volunteers right now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No acepta voluntarios por ahora"
+          }
+        }
+      }
+    },
+    "Not on PantryLink yet": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no está en PantryLink"
+          }
+        }
+      }
+    },
+    "Not provided": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No proporcionado"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "On PantryLink · tap to see what's in stock": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En PantryLink · toca para ver qué hay disponible"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Configuración"
+          }
+        }
+      }
+    },
+    "Open website for %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir el sitio web de %@"
+          }
+        }
+      }
+    },
+    "Opens this pantry's volunteer schedule": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre el horario de voluntarios de esta despensa"
+          }
+        }
+      }
+    },
+    "Other Pantries": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otras despensas"
+          }
+        }
+      }
+    },
+    "Page %lld of %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Página %1$lld de %2$lld"
+          }
+        }
+      }
+    },
+    "Pantries": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Despensas"
+          }
+        }
+      }
+    },
+    "Pantries near %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Despensas cerca de %@"
+          }
+        }
+      }
+    },
+    "Pantries near you": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Despensas cerca de ti"
+          }
+        }
+      }
+    },
+    "Pantries need this to follow their volunteer age rules.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las despensas lo necesitan para cumplir sus reglas de edad para voluntarios."
+          }
+        }
+      }
+    },
+    "Pantries use this to confirm your shifts": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las despensas lo usan para confirmar tus turnos"
+          }
+        }
+      }
+    },
+    "Pantry %lld of %lld — swipe to see more": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Despensa %1$lld de %2$lld. Desliza para ver más"
+          }
+        }
+      }
+    },
+    "Pantry %lld of %lld. Swipe left or right to browse pantries.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Despensa %1$lld de %2$lld. Desliza a la izquierda o a la derecha para ver más despensas."
+          }
+        }
+      }
+    },
+    "PantryLink": {
+      "shouldTranslate": false
+    },
+    "PantryLink Pantries": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Despensas de PantryLink"
+          }
+        }
+      }
+    },
+    "PantryLink helps you find free food near you and stay connected with your local food pantries.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PantryLink te ayuda a encontrar comida gratis cerca de ti y a mantenerte en contacto con tus despensas de alimentos locales."
+          }
+        }
+      }
+    },
+    "PantryLink was recognized as a winner of the 2025 ": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PantryLink fue reconocida como ganadora del 2025 "
+          }
+        }
+      }
+    },
+    "Password": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contraseña"
+          }
+        }
+      }
+    },
+    "Password (required)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contraseña (obligatorio)"
+          }
+        }
+      }
+    },
+    "Phone": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teléfono"
+          }
+        }
+      }
+    },
+    "Phone Number (required)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Número de teléfono (obligatorio)"
+          }
+        }
+      }
+    },
+    "Phone number": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Número de teléfono"
+          }
+        }
+      }
+    },
+    "Phone number (optional)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Número de teléfono (opcional)"
+          }
+        }
+      }
+    },
+    "Pick a day": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un día"
+          }
+        }
+      }
+    },
+    "Pick a password": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una contraseña"
+          }
+        }
+      }
+    },
+    "Pick a username": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un nombre de usuario"
+          }
+        }
+      }
+    },
+    "Places to Volunteer": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lugares para ser voluntario"
+          }
+        }
+      }
+    },
+    "Please check the spelling, or try a shorter word.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisa la ortografía o prueba con una palabra más corta."
+          }
+        }
+      }
+    },
+    "Please check your internet connection and try again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisa tu conexión a internet e inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "Please check your internet connection, then tap Try Again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisa tu conexión a internet y luego toca Reintentar."
+          }
+        }
+      }
+    },
+    "Please enter a valid email address, like name@example.com": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingresa un correo electrónico válido, como nombre@ejemplo.com"
+          }
+        }
+      }
+    },
+    "Please enter both your username and your password.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingresa tu nombre de usuario y tu contraseña."
+          }
+        }
+      }
+    },
+    "Please enter your email address": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingresa tu correo electrónico"
+          }
+        }
+      }
+    },
+    "Please fix the highlighted fields above, then try again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corrige los campos marcados arriba e inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "Preferred Roles (required)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Funciones preferidas (obligatorio)"
+          }
+        }
+      }
+    },
+    "Refresh": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizar"
+          }
+        }
+      }
+    },
+    "Running low": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Queda poco"
+          }
+        }
+      }
+    },
+    "Schedule Update": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualización del horario"
+          }
+        }
+      }
+    },
+    "Search Pantries": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar despensas"
+          }
+        }
+      }
+    },
+    "Search by name, city, zip code, or item": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Busca por nombre, ciudad, código postal o artículo"
+          }
+        }
+      }
+    },
+    "Search by name, item, city, or zip code": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Busca por nombre, artículo, ciudad o código postal"
+          }
+        }
+      }
+    },
+    "Search for a food item": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Busca un alimento"
+          }
+        }
+      }
+    },
+    "Search pantries by name, city, zip code, or item": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Busca despensas por nombre, ciudad, código postal o artículo"
+          }
+        }
+      }
+    },
+    "See What Food Is Available": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mira qué alimentos hay"
+          }
+        }
+      }
+    },
+    "See all items": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver todos los artículos"
+          }
+        }
+      }
+    },
+    "Sending Your Application...": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviando tu solicitud..."
+          }
+        }
+      }
+    },
+    "Serve": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servir"
+          }
+        }
+      }
+    },
+    "Serve Your Community": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sirve a tu comunidad"
+          }
+        }
+      }
+    },
+    "Setting up your account...": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configurando tu cuenta..."
+          }
+        }
+      }
+    },
+    "Shifts you're signed up for over the next 7 days": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turnos en los que estás inscrito en los próximos 7 días"
+          }
+        }
+      }
+    },
+    "Shows details about this pantry": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muestra detalles de esta despensa"
+          }
+        }
+      }
+    },
+    "Shows everything this pantry needs": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muestra todo lo que necesita esta despensa"
+          }
+        }
+      }
+    },
+    "Shows this day's schedule": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muestra el horario de este día"
+          }
+        }
+      }
+    },
+    "Sign In": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar sesión"
+          }
+        }
+      }
+    },
+    "Sign Out": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar sesión"
+          }
+        }
+      }
+    },
+    "Sign Up Now": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrarme ahora"
+          }
+        }
+      }
+    },
+    "Sign Up to Volunteer": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inscríbete como voluntario"
+          }
+        }
+      }
+    },
+    "Sign in": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar sesión"
+          }
+        }
+      }
+    },
+    "Sign in or create an account to save your information.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicia sesión o crea una cuenta para guardar tu información."
+          }
+        }
+      }
+    },
+    "Signing out keeps your account safe on shared phones. You can sign back in any time.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar sesión mantiene tu cuenta segura en teléfonos compartidos. Puedes volver a iniciar sesión cuando quieras."
+          }
+        }
+      }
+    },
+    "Signing you in...": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciando sesión..."
+          }
+        }
+      }
+    },
+    "Signs in with the username and password you entered": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicia sesión con el usuario y la contraseña que ingresaste"
+          }
+        }
+      }
+    },
+    "Sina Hernandez": {
+      "shouldTranslate": false
+    },
+    "Skip": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omitir"
+          }
+        }
+      }
+    },
+    "Skips the tour and opens the app": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omite el recorrido y abre la app"
+          }
+        }
+      }
+    },
+    "So pantries know who's coming to help": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para que las despensas sepan quién viene a ayudar"
+          }
+        }
+      }
+    },
+    "Some fields still need attention. Please check the messages above.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algunos campos aún necesitan atención. Revisa los mensajes de arriba."
+          }
+        }
+      }
+    },
+    "Some fields were filled in from your account": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algunos campos se completaron con los datos de tu cuenta"
+          }
+        }
+      }
+    },
+    "Someone we can call if anything happens while you volunteer": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alguien a quien podamos llamar si pasa algo mientras eres voluntario"
+          }
+        }
+      }
+    },
+    "Something Went Wrong": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algo salió mal"
+          }
+        }
+      }
+    },
+    "Something went wrong on our end. Please try again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algo salió mal de nuestra parte. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "Sorted by distance, within %lld miles.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenadas por distancia, a menos de %lld millas."
+          }
+        }
+      }
+    },
+    "Stock": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inventario"
+          }
+        }
+      }
+    },
+    "Submit My Application": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar mi solicitud"
+          }
+        }
+      }
+    },
+    "Support pantries with food or funds - no signup needed.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apoya a las despensas con alimentos o dinero, sin necesidad de registrarte."
+          }
+        }
+      }
+    },
+    "Tap a pantry to see its food and announcements.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca una despensa para ver sus alimentos y anuncios."
+          }
+        }
+      }
+    },
+    "Tap a pantry to see its schedule and sign up for a shift": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca una despensa para ver su horario e inscribirte en un turno"
+          }
+        }
+      }
+    },
+    "Tap for details": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca para ver detalles"
+          }
+        }
+      }
+    },
+    "Tap to see everything this pantry needs": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca para ver todo lo que necesita esta despensa"
+          }
+        }
+      }
+    },
+    "Thank You, %@!": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Gracias, %@!"
+          }
+        }
+      }
+    },
+    "Thank you! Your volunteer application has been successfully submitted.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Gracias! Tu solicitud de voluntario se envió correctamente."
+          }
+        }
+      }
+    },
+    "The Home tab shows food pantries close to you, with directions and phone numbers. We'll ask to use your location so we can find the closest ones.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pestaña Inicio muestra las despensas de alimentos cerca de ti, con indicaciones y números de teléfono. Te pediremos usar tu ubicación para encontrar las más cercanas."
+          }
+        }
+      }
+    },
+    "The Stock tab shows what food each pantry has right now, so you don't make a trip for nothing.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pestaña Inventario muestra qué alimentos tiene cada despensa ahora mismo, para que no hagas un viaje en vano."
+          }
+        }
+      }
+    },
+    "The latest news from your local pantries.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las últimas noticias de tus despensas locales."
+          }
+        }
+      }
+    },
+    "The pantries are well stocked — thank you! Check back soon.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las despensas están bien abastecidas. ¡Gracias! Vuelve pronto."
+          }
+        }
+      }
+    },
+    "The pantry is closed this day": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La despensa está cerrada este día"
+          }
+        }
+      }
+    },
+    "There are no food pantries listed right now. Please check back soon.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay despensas de alimentos disponibles por ahora. Vuelve pronto."
+          }
+        }
+      }
+    },
+    "These items are what pantries need most right now. For money donations, please visit a pantry's website.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estos son los artículos que las despensas más necesitan ahora. Para donar dinero, visita el sitio web de la despensa."
+          }
+        }
+      }
+    },
+    "These pantries don't share their food list yet.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estas despensas aún no comparten su lista de alimentos."
+          }
+        }
+      }
+    },
+    "These pantries share what food they have.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estas despensas comparten qué alimentos tienen."
+          }
+        }
+      }
+    },
+    "This helps match you with the right pantry tasks": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esto nos ayuda a asignarte las tareas adecuadas"
+          }
+        }
+      }
+    },
+    "This is where you can help your local food pantries - by volunteering your time or giving a donation. Every bit of help matters.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquí puedes ayudar a tus despensas de alimentos locales, ya sea como voluntario o con una donación. Toda ayuda cuenta."
+          }
+        }
+      }
+    },
+    "This pantry hasn't listed its food yet, so we can't show what's in stock. You can call ahead or stop by to see what they have.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta despensa aún no ha publicado sus alimentos, así que no podemos mostrar qué hay disponible. Puedes llamar antes o pasar a ver qué tienen."
+          }
+        }
+      }
+    },
+    "This pantry hasn't listed its food yet.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta despensa aún no ha publicado sus alimentos."
+          }
+        }
+      }
+    },
+    "This pantry hasn't listed its food yet. You can call ahead or stop by to see what they have.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta despensa aún no ha publicado sus alimentos. Puedes llamar antes o pasar a ver qué tienen."
+          }
+        }
+      }
+    },
+    "This pantry hasn't set up shifts for this day. You can still sign up as a general volunteer below, or try another day.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta despensa no ha creado turnos para este día. Aún puedes inscribirte como voluntario general abajo o probar otro día."
+          }
+        }
+      }
+    },
+    "This permanently removes your account and information. This can't be undone.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esto elimina permanentemente tu cuenta y tu información. No se puede deshacer."
+          }
+        }
+      }
+    },
+    "To see and manage shifts, you first need to sign up as a volunteer. It only takes a few minutes. Would you like to sign up now?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para ver y administrar turnos, primero debes inscribirte como voluntario. Solo toma unos minutos. ¿Quieres inscribirte ahora?"
+          }
+        }
+      }
+    },
+    "To show pantries near you, please allow location access. Tap the button below, then choose Location and select \"While Using the App\".": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para mostrar despensas cerca de ti, permite el acceso a tu ubicación. Toca el botón de abajo, elige Ubicación y selecciona \"Mientras se usa la app\"."
+          }
+        }
+      }
+    },
+    "To volunteer or donate, you first need a free PantryLink account. It only takes a minute to create one.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para ser voluntario o donar, primero necesitas una cuenta gratuita de PantryLink. Crearla solo toma un minuto."
+          }
+        }
+      }
+    },
+    "Today": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoy"
+          }
+        }
+      }
+    },
+    "Today - %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoy - %@"
+          }
+        }
+      }
+    },
+    "Tomorrow": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mañana"
+          }
+        }
+      }
+    },
+    "Tomorrow - %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mañana - %@"
+          }
+        }
+      }
+    },
+    "Try Again": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar"
+          }
+        }
+      }
+    },
+    "Uh oh! We cannot locate any pantries near you.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Ups! No encontramos despensas cerca de ti."
+          }
+        }
+      }
+    },
+    "Unknown Pantry": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Despensa desconocida"
+          }
+        }
+      }
+    },
+    "User information not available": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La información del usuario no está disponible"
+          }
+        }
+      }
+    },
+    "Username": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre de usuario"
+          }
+        }
+      }
+    },
+    "Username (required)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre de usuario (obligatorio)"
+          }
+        }
+      }
+    },
+    "Very low": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muy poco"
+          }
+        }
+      }
+    },
+    "View My Schedule": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver mi horario"
+          }
+        }
+      }
+    },
+    "View and manage your account": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver y administrar tu cuenta"
+          }
+        }
+      }
+    },
+    "Volunteer": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voluntariado"
+          }
+        }
+      }
+    },
+    "Volunteer Schedule": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Horario de voluntarios"
+          }
+        }
+      }
+    },
+    "Volunteer Sign Up": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inscripción de voluntarios"
+          }
+        }
+      }
+    },
+    "Volunteers (%lld)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voluntarios (%lld)"
+          }
+        }
+      }
+    },
+    "Want to help? The Serve tab lets you sign up to volunteer at a pantry near you.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Quieres ayudar? En la pestaña Servir puedes inscribirte como voluntario en una despensa cerca de ti."
+          }
+        }
+      }
+    },
+    "We couldn't delete your account right now. Please try again in a few minutes.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No pudimos eliminar tu cuenta en este momento. Inténtalo de nuevo en unos minutos."
+          }
+        }
+      }
+    },
+    "We couldn't load announcements": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No pudimos cargar los anuncios"
+          }
+        }
+      }
+    },
+    "We couldn't load donation needs": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No pudimos cargar las necesidades de donación"
+          }
+        }
+      }
+    },
+    "We couldn't load pantries": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No pudimos cargar las despensas"
+          }
+        }
+      }
+    },
+    "We couldn't load the pantries": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No pudimos cargar las despensas"
+          }
+        }
+      }
+    },
+    "We couldn't load the schedule": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No pudimos cargar el horario"
+          }
+        }
+      }
+    },
+    "We couldn't save your change. Please check your connection and try again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No pudimos guardar tu cambio. Revisa tu conexión e inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "We couldn't save your change. Please try again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No pudimos guardar tu cambio. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "We couldn't save your change: %@. Please try again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No pudimos guardar tu cambio: %@. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "We couldn't sign you in. Check your username and password and try again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No pudimos iniciar tu sesión. Revisa tu usuario y contraseña e inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "We had trouble reading the pantry list. Please try again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuvimos problemas para leer la lista de despensas. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "We're glad you want to help!": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Nos alegra que quieras ayudar!"
+          }
+        }
+      }
+    },
+    "Website": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sitio web"
+          }
+        }
+      }
+    },
+    "Welcome back. Enter your details below.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bienvenido de nuevo. Ingresa tus datos abajo."
+          }
+        }
+      }
+    },
+    "Welcome to PantryLink": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bienvenido a PantryLink"
+          }
+        }
+      }
+    },
+    "What's in stock": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qué hay disponible"
+          }
+        }
+      }
+    },
+    "You can still find food pantries in your area using Apple Maps.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún puedes encontrar despensas de alimentos en tu zona con Apple Maps."
+          }
+        }
+      }
+    },
+    "You're Already Signed Up": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya estás inscrito"
+          }
+        }
+      }
+    },
+    "You're already scheduled at %@ on this day. You can only volunteer at one pantry per day.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya estás inscrito en %@ este día. Solo puedes ser voluntario en una despensa por día."
+          }
+        }
+      }
+    },
+    "You're already signed up as a general volunteer": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya estás inscrito como voluntario general"
+          }
+        }
+      }
+    },
+    "You're already signed up for a shift. Remove yourself first before switching to general.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya estás inscrito en un turno. Retírate primero antes de cambiar a voluntario general."
+          }
+        }
+      }
+    },
+    "You're already signed up for this day. Remove yourself first before switching.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya estás inscrito para este día. Retírate primero antes de cambiar."
+          }
+        }
+      }
+    },
+    "You're already signed up for this shift": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya estás inscrito en este turno"
+          }
+        }
+      }
+    },
+    "You're browsing as a guest": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estás navegando como invitado"
+          }
+        }
+      }
+    },
+    "You're signed up": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estás inscrito"
+          }
+        }
+      }
+    },
+    "Your PantryLink username": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu nombre de usuario de PantryLink"
+          }
+        }
+      }
+    },
+    "Your Week at a Glance": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu semana de un vistazo"
+          }
+        }
+      }
+    },
+    "Your account has been deleted.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu cuenta ha sido eliminada."
+          }
+        }
+      }
+    },
+    "Your first name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu nombre"
+          }
+        }
+      }
+    },
+    "Your information": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu información"
+          }
+        }
+      }
+    },
+    "Your last name": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu apellido"
+          }
+        }
+      }
+    },
+    "Your password": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu contraseña"
+          }
+        }
+      }
+    },
+    "Your username": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu nombre de usuario"
+          }
+        }
+      }
+    },
+    "Your volunteer application was submitted and you're now in our system. We'll be in touch soon. Next, you can visit the volunteer schedule to pick a shift.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu solicitud de voluntario se envió y ya estás en nuestro sistema. Nos comunicaremos contigo pronto. Ahora puedes visitar el horario de voluntarios para elegir un turno."
+          }
+        }
+      }
+    },
+    "ZIP Code (required)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código postal (obligatorio)"
+          }
+        }
+      }
+    },
+    "[Congressional App Challenge](https://congressionalappchallenge.us)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Congressional App Challenge](https://congressionalappchallenge.us)"
+          }
+        }
+      }
+    },
+    "name@example.com": {
+      "shouldTranslate": false
+    }
+  },
+  "version": "1.0"
+}

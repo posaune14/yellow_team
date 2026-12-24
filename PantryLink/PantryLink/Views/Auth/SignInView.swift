@@ -124,7 +124,7 @@ struct SignInView: View {
 
     private func signIn() {
         guard !username.isEmpty, !password.isEmpty else {
-            errorMessage = "Please enter both your username and your password."
+            errorMessage = String(localized: "Please enter both your username and your password.")
             return
         }
 
@@ -140,7 +140,7 @@ struct SignInView: View {
             case .success:
                 isLoggedIn = true
             case .failure:
-                errorMessage = "We couldn't sign you in. Check your username and password and try again."
+                errorMessage = String(localized: "We couldn't sign you in. Check your username and password and try again.")
             }
         }
     }

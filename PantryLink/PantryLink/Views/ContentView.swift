@@ -1,3 +1,5 @@
+// xcode: set sdk=iOS
+
 //
 //  ContentView.swift
 //  PantryLink

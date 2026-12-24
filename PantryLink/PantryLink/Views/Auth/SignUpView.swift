@@ -208,7 +208,7 @@ struct SignUpView: View {
     private func submit() {
         submitError = nil
         guard validate() else {
-            submitError = "Please fix the highlighted fields above, then try again."
+            submitError = String(localized: "Please fix the highlighted fields above, then try again.")
             return
         }
 

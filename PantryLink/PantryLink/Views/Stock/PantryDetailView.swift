@@ -84,7 +84,7 @@ struct PantryDetailView: View {
                     if let stock = pantry.stock, !stock.isEmpty {
                         PLSectionHeader(
                             title: "What's in stock",
-                            subtitle: "\(stock.count) item\(stock.count == 1 ? "" : "s") listed"
+                            subtitle: "\(stock.count) items listed"
                         )
                         .padding(.top, PL.spacingS)
 
@@ -100,7 +100,7 @@ struct PantryDetailView: View {
                             )
                         } else {
                             ForEach(groupedItems, id: \.type) { group in
-                                PLSectionHeader(title: group.type)
+                                PLSectionHeader(title: LocalizedStringKey(group.type))
                                     .padding(.top, PL.spacingXS)
 
                                 ForEach(group.items) { item in
@@ -234,7 +234,7 @@ struct PantryDetailView: View {
 
     private func infoRow<Content: View>(
         icon: String,
-        label: String,
+        label: LocalizedStringKey,
         @ViewBuilder content: () -> Content
     ) -> some View {
         VStack(alignment: .leading, spacing: PL.spacingXS) {
