@@ -79,7 +79,11 @@ struct StockPageView: View {
         isLoading = true
         loadFailed = false
         do {
-            pantries = try await streamViewViewModel.getStreams().pantries
+            // Only show pantries that actually report their stock
+            pantries = try await streamViewViewModel.getStreams().pantries.filter { pantry in
+                guard let stock = pantry.stock else { return false }
+                return !stock.isEmpty
+            }
         } catch {
             loadFailed = true
         }

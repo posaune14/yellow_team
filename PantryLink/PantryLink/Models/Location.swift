@@ -34,6 +34,12 @@ final class LocationManager: NSObject, CLLocationManagerDelegate, ObservableObje
     @Published var isLoadingPantries: Bool = false
     @Published var pantries: [MKMapItem] = []
     @Published var knownNJPantries: [MKMapItem] = [] // Will be loaded from Google Sheets
+    @Published var authorizationStatus: CLAuthorizationStatus = .notDetermined
+    /// Carousel items that are PantryLink pantries, so tapping them can show live stock.
+    @Published var pantryLinkByItem: [ObjectIdentifier: Pantry] = [:]
+    /// Geocoded addresses of PantryLink pantries (they only store a text address).
+    private var pantryLinkLocations: [String: CLLocation] = [:]
+    private var searchGeneration = 0
     
     // Google Sheets CSV URL
     private let googleSheetsCSVURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRG9rKjJzcA5N97PkiFC0klgovVbvurx1zZLKqOY3LIP37hc-Pd0_2KOS3RUjmL6hJk0AFueQNKpc81/pub?output=csv"
@@ -190,6 +196,7 @@ final class LocationManager: NSObject, CLLocationManagerDelegate, ObservableObje
     
     func checkLocationAuthorization(){
         print("🔵 Checking location authorization status: \(manager.authorizationStatus.rawValue)")
+        authorizationStatus = manager.authorizationStatus
         
         switch manager.authorizationStatus{
         case .notDetermined:
@@ -234,68 +241,133 @@ final class LocationManager: NSObject, CLLocationManagerDelegate, ObservableObje
         }
     }
     
+    /// Builds the Home carousel: PantryLink pantries + Google Sheet pantries + Apple Maps
+    /// results, with duplicates removed (a PantryLink pantry always wins), sorted by distance.
     func findPantries(){
         guard locationReady, let userLocation = lastKnownLocation else {
             print("Location not ready yet, cannot fetch pantries")
             return
         }
-        
+
         isLoadingPantries = true
-        
-        //defining map and query
-        let request = MKLocalSearch.Request()
-        request.naturalLanguageQuery = "food bank, food pantry"
-        request.region = MKCoordinateRegion(center: userLocation, span: MKCoordinateSpan(latitudeDelta: 0.5, longitudeDelta: 0.5))
-        
-        //search
-        let search = MKLocalSearch(request: request)
-        search.start{ (response, error) in
-            guard let response = response else {
-                print("Search Failed"+String(error?.localizedDescription ?? "Unknown Error"))
-                self.isLoadingPantries = false
-                return
+        searchGeneration += 1
+        let generation = searchGeneration
+
+        Task { @MainActor in
+            // Each source gets a time limit, so one slow source (e.g. a sleepy server)
+            // can't keep the whole carousel loading. We use whatever arrived in time.
+            async let mapKitTask = withTimeout(Self.sourceTimeout, fallback: [MKMapItem]()) {
+                await self.searchMapKit(around: userLocation)
             }
-            let mapItems = response.mapItems
-            
-            //trying to remove convenience stores and other food related places
-            let filteredPantries = mapItems.filter { item in
-                if let category = item.pointOfInterestCategory {
-                    if category == .restaurant || category == .foodMarket {
-                        return false
-                    }
+            async let linkTask = withTimeout(Self.sourceTimeout, fallback: [Pantry]()) {
+                await self.fetchPantryLinkPantries()
+            }
+            if self.knownNJPantries.isEmpty {
+                self.knownNJPantries = await withTimeout(Self.sourceTimeout, fallback: [MKMapItem]()) {
+                    await self.fetchSheetPantries()
                 }
-                return true
+            }
+            let mapKitResults = await mapKitTask
+            let linkPantries = await linkTask
+            await withTimeout(Self.geocodeTimeout, fallback: ()) {
+                await self.geocodePantryLinkAddresses(linkPantries)
             }
 
-            self.pantries = filteredPantries
-            
-            // Combine MapKit results with all known NJ pantries
-            var combinedPantries = filteredPantries
-            combinedPantries.append(contentsOf: self.knownNJPantries)
-            
-            // Sort all pantries by distance (closest first)
+            // A newer search (e.g. "Try Again") started while we were waiting
+            guard generation == self.searchGeneration else { return }
+
             let userCLLocation = CLLocation(latitude: userLocation.latitude, longitude: userLocation.longitude)
-            combinedPantries.sort(by: {
-                let distance1 = $0.placemark.location?.distance(from: userCLLocation) ?? Double.greatestFiniteMagnitude
-                let distance2 = $1.placemark.location?.distance(from: userCLLocation) ?? Double.greatestFiniteMagnitude
-                return distance1 < distance2
-            })
-            
-            // Limit to 20 pantries
-            self.allPantries = Array(combinedPantries.prefix(20))
-            
-            // Debug output
-            print("Found \(self.allPantries.count) pantries (including \(self.knownNJPantries.count) known NJ pantries + MapKit results)")
-            for (index, pantry) in self.allPantries.enumerated() {
-                let distance = pantry.placemark.location?.distance(from: userCLLocation) ?? 0
-                let distanceInMiles = distance * 0.000621371
-                print("\(index + 1). \(pantry.name ?? "Unknown") - \(String(format: "%.1f", distanceInMiles)) miles")
+
+            // 1. PantryLink pantries we could place on the map
+            var linkItems: [(item: MKMapItem, pantry: Pantry)] = []
+            for pantry in linkPantries {
+                guard let loc = self.pantryLinkLocations[pantry.id] else { continue }
+                let placemark = MKPlacemark(coordinate: loc.coordinate)
+                let item = MKMapItem(placemark: placemark)
+                item.name = pantry.name
+                item.phoneNumber = pantry.phone_number
+                if let site = pantry.website { item.url = URL(string: site) }
+                linkItems.append((item, pantry))
             }
-            
+
+            func isPantryLink(_ item: MKMapItem) -> Bool {
+                linkPantries.contains { PantryMatching.isSamePantry(item, $0, pantryLocation: self.pantryLinkLocations[$0.id]) }
+            }
+
+            // 2. Google Sheet pantries that aren't PantryLink pantries
+            let sheetItems = self.knownNJPantries.filter { !isPantryLink($0) }
+
+            // 3. Apple Maps results that aren't PantryLink or already in the sheet
+            let mapItems = mapKitResults.filter { result in
+                !isPantryLink(result) && !sheetItems.contains { PantryMatching.isSamePlace($0, result) }
+            }
+            self.pantries = mapItems
+
+            // Only keep pantries within reach
+            var combined = (linkItems.map(\.item) + sheetItems + mapItems).filter { item in
+                guard let loc = item.placemark.location else { return false }
+                return loc.distance(from: userCLLocation) <= Self.maxDistanceMeters
+            }
+            combined.sort {
+                ($0.placemark.location?.distance(from: userCLLocation) ?? .greatestFiniteMagnitude)
+                    < ($1.placemark.location?.distance(from: userCLLocation) ?? .greatestFiniteMagnitude)
+            }
+
+            self.pantryLinkByItem = Dictionary(uniqueKeysWithValues: linkItems.map { (ObjectIdentifier($0.item), $0.pantry) })
+            self.allPantries = Array(combined.prefix(20))
+            print("Found \(self.allPantries.count) pantries (\(linkItems.count) PantryLink, \(sheetItems.count) sheet, \(mapItems.count) Apple Maps)")
             self.isLoadingPantries = false
         }
     }
-    
+
+    /// Pantries farther than this from the user are not shown on Home.
+    static let maxDistanceMeters: CLLocationDistance = 30 * 1609.344
+    /// Max time to wait on each data source (Apple Maps, PantryLink server, Google Sheet).
+    static let sourceTimeout: Double = 7
+    /// Max time to spend placing PantryLink pantries on the map.
+    static let geocodeTimeout: Double = 5
+
+    /// Cancels the current search (used when it takes too long).
+    func cancelPantrySearch() {
+        searchGeneration += 1
+        isLoadingPantries = false
+    }
+
+    private func searchMapKit(around center: CLLocationCoordinate2D) async -> [MKMapItem] {
+        let request = MKLocalSearch.Request()
+        request.naturalLanguageQuery = "food bank, food pantry"
+        request.region = MKCoordinateRegion(center: center, span: MKCoordinateSpan(latitudeDelta: 0.5, longitudeDelta: 0.5))
+        guard let response = try? await MKLocalSearch(request: request).start() else { return [] }
+        // Remove convenience stores and other food-related places that aren't pantries
+        return response.mapItems.filter { item in
+            guard let category = item.pointOfInterestCategory else { return true }
+            return category != .restaurant && category != .foodMarket
+        }
+    }
+
+    private func fetchPantryLinkPantries() async -> [Pantry] {
+        (try? await StreamViewViewModel().getStreams().pantries) ?? []
+    }
+
+    private func fetchSheetPantries() async -> [MKMapItem] {
+        guard let url = URL(string: googleSheetsCSVURL),
+              let (data, _) = try? await URLSession.shared.data(from: url),
+              let csv = String(data: data, encoding: .utf8) else { return [] }
+        return parseCSV(csv)
+    }
+
+    /// Geocodes each PantryLink pantry's address once and remembers it.
+    func geocodePantryLinkAddresses(_ pantries: [Pantry]) async {
+        for pantry in pantries where pantryLinkLocations[pantry.id] == nil {
+            guard let address = pantry.address, !address.isEmpty,
+                  let location = try? await CLGeocoder().geocodeAddressString(address).first?.location
+            else { continue }
+            pantryLinkLocations[pantry.id] = location
+        }
+    }
+
+    func pantryLinkLocation(for pantry: Pantry) -> CLLocation? { pantryLinkLocations[pantry.id] }
+
     func generateSnapshot(for coordinate: CLLocationCoordinate2D, size: CGSize = CGSize(width: 200, height: 200), completion: @escaping (UIImage?) -> Void) {
         let options = MKMapSnapshotter.Options()
         options.region = MKCoordinateRegion(center: coordinate, span: MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01))
@@ -333,6 +405,35 @@ final class LocationManager: NSObject, CLLocationManagerDelegate, ObservableObje
             }
 
             completion(finalImage)
+        }
+    }
+}
+
+
+/// Lets exactly one of "finished" / "timed out" win in `withTimeout`.
+private final class TimeoutOnce: @unchecked Sendable {
+    private let lock = NSLock()
+    private var finished = false
+    func claim() -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        if finished { return false }
+        finished = true
+        return true
+    }
+}
+
+/// Runs `operation`, but returns `fallback` if it hasn't finished within `seconds`.
+/// (The slow operation is left to finish in the background; its result is ignored.)
+func withTimeout<T>(_ seconds: Double, fallback: T, _ operation: @escaping () async -> T) async -> T {
+    let once = TimeoutOnce()
+    return await withCheckedContinuation { continuation in
+        Task {
+            let value = await operation()
+            if once.claim() { continuation.resume(returning: value) }
+        }
+        Task {
+            try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+            if once.claim() { continuation.resume(returning: fallback) }
         }
     }
 }

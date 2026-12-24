@@ -22,6 +22,56 @@ struct SearchPantryView: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    // Location search: when the text is a city/town/zip, show pantries near it
+    @State private var searchPlace: SearchPlace?
+    @State private var isGeocoding = false
+    @State private var pantryLinkCoordinates: [String: CLLocation] = [:] // pantry id -> geocoded address
+
+    /// Pantries farther than this from the searched place aren't considered "nearby".
+    private let nearbyRadiusMiles: Double = 30
+
+    struct SearchPlace: Equatable {
+        let label: String          // e.g. "New Haven, CT"
+        let location: CLLocation
+        static func == (a: SearchPlace, b: SearchPlace) -> Bool {
+            a.label == b.label && a.location.coordinate.latitude == b.location.coordinate.latitude
+                && a.location.coordinate.longitude == b.location.coordinate.longitude
+        }
+    }
+
+    private func miles(_ meters: CLLocationDistance) -> Double { meters / 1609.344 }
+
+    // PantryLink pantries near the searched place (that didn't already match by text)
+    var nearbyPantryLinkPantries: [(pantry: Pantry, miles: Double)] {
+        guard let place = searchPlace else { return [] }
+        let alreadyShown = Set(filteredPantryLinkPantries.map(\.id))
+        return pantryLinkPantries.compactMap { pantry in
+            guard !alreadyShown.contains(pantry.id),
+                  let loc = pantryLinkCoordinates[pantry.id] else { return nil }
+            let d = miles(loc.distance(from: place.location))
+            return d <= nearbyRadiusMiles ? (pantry, d) : nil
+        }
+        .sorted { $0.miles < $1.miles }
+    }
+
+    // Other (Google Sheet) pantries near the searched place
+    var nearbyGoogleSheetPantries: [(mapItem: MKMapItem, miles: Double)] {
+        guard let place = searchPlace else { return [] }
+        let alreadyShown = Set(filteredGoogleSheetPantries.map { ObjectIdentifier($0) })
+        return googleSheetPantries.compactMap { item in
+            guard !alreadyShown.contains(ObjectIdentifier(item)) else { return nil }
+            let c = item.placemark.coordinate
+            let d = miles(CLLocation(latitude: c.latitude, longitude: c.longitude).distance(from: place.location))
+            return d <= nearbyRadiusMiles ? (item, d) : nil
+        }
+        .sorted { $0.miles < $1.miles }
+    }
+
+    var hasAnyResults: Bool {
+        !filteredPantryLinkPantries.isEmpty || !filteredGoogleSheetPantries.isEmpty
+            || !nearbyPantryLinkPantries.isEmpty || !nearbyGoogleSheetPantries.isEmpty
+    }
+
     // Filter PantryLink pantries based on search text
     var filteredPantryLinkPantries: [Pantry] {
         if searchText.isEmpty {
@@ -140,7 +190,7 @@ struct SearchPantryView: View {
                             action: { Task { await loadPantries() } }
                         )
                         Spacer()
-                    } else if filteredPantryLinkPantries.isEmpty && filteredGoogleSheetPantries.isEmpty {
+                    } else if !hasAnyResults {
                         if searchText.isEmpty {
                             PLEmptyState(
                                 icon: "building.2",
@@ -149,11 +199,15 @@ struct SearchPantryView: View {
                                 actionTitle: "Try Again",
                                 action: { Task { await loadPantries() } }
                             )
+                        } else if isGeocoding {
+                            PLLoadingView(message: "Looking for pantries nearby...")
                         } else {
                             PLEmptyState(
-                                icon: "magnifyingglass",
-                                title: "No pantries match",
-                                message: "Please check the spelling, or try a different name, item, city, or zip code."
+                                icon: "mappin.slash",
+                                title: "Uh oh! We cannot locate any pantries near you.",
+                                message: "You can still find food pantries in your area using Apple Maps.",
+                                actionTitle: "Find Pantries in Maps",
+                                action: openPantrySearchInMaps
                             )
                         }
                         Spacer()
@@ -163,6 +217,7 @@ struct SearchPantryView: View {
                                 // Show count of results
                                 if !searchText.isEmpty {
                                     let totalResults = filteredPantryLinkPantries.count + filteredGoogleSheetPantries.count
+                                        + nearbyPantryLinkPantries.count + nearbyGoogleSheetPantries.count
                                     Text("\(totalResults) result\(totalResults == 1 ? "" : "s") found")
                                         .font(.subheadline)
                                         .foregroundStyle(.secondary)
@@ -201,6 +256,40 @@ struct SearchPantryView: View {
                                         }
                                     }
                                 }
+
+                                // Pantries near the searched city / town / zip
+                                if let place = searchPlace,
+                                   !nearbyPantryLinkPantries.isEmpty || !nearbyGoogleSheetPantries.isEmpty {
+                                    let hasTextMatches = !filteredPantryLinkPantries.isEmpty || !filteredGoogleSheetPantries.isEmpty
+                                    PLSectionHeader(
+                                        title: "Pantries near \(place.label)",
+                                        subtitle: "Sorted by distance, within \(Int(nearbyRadiusMiles)) miles."
+                                    )
+                                    .padding(.top, hasTextMatches ? PL.spacingS : 0)
+
+                                    ForEach(nearbyPantryLinkPantries, id: \.pantry.id) { entry in
+                                        VStack(alignment: .leading, spacing: PL.spacingXS) {
+                                            DistanceLabel(miles: entry.miles)
+                                            PantrySearchCard(
+                                                pantry: entry.pantry,
+                                                searchText: searchText,
+                                                matchingItems: []
+                                            ) {
+                                                selectedPantry = entry.pantry
+                                                showDetailView = true
+                                            }
+                                        }
+                                    }
+
+                                    ForEach(Array(nearbyGoogleSheetPantries.enumerated()), id: \.offset) { _, entry in
+                                        VStack(alignment: .leading, spacing: PL.spacingXS) {
+                                            DistanceLabel(miles: entry.miles)
+                                            BasicPantryCard(mapItem: entry.mapItem) {
+                                                selectedMapItem = IdentifiableMapItem(mapItem: entry.mapItem)
+                                            }
+                                        }
+                                    }
+                                }
                             }
                             .padding(.horizontal, PL.spacingM)
                             .padding(.bottom, PL.spacingXL)
@@ -226,6 +315,79 @@ struct SearchPantryView: View {
         .task {
             await loadPantries()
         }
+        .task(id: searchText) {
+            await updateSearchPlace()
+        }
+    }
+
+    // MARK: - Location search
+
+    /// Debounces typing, then tries to interpret the search text as a place (city, town, zip).
+    private func updateSearchPlace() async {
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard query.count >= 3, !looksLikeFoodItem(query) else {
+            searchPlace = nil
+            isGeocoding = false
+            return
+        }
+        isGeocoding = true
+        try? await Task.sleep(nanoseconds: 450_000_000) // wait for the user to stop typing
+        guard !Task.isCancelled else { return }
+
+        let place = await geocodePlace(query)
+        guard !Task.isCancelled else { return }
+        searchPlace = place
+        if place != nil { await geocodePantryLinkAddressesIfNeeded() }
+        isGeocoding = false
+    }
+
+    /// Skip geocoding when the text is clearly a food item (e.g. "rice"), so we don't
+    /// show pantries near an unrelated town with the same name.
+    private func looksLikeFoodItem(_ query: String) -> Bool {
+        let q = query.lowercased()
+        return pantryLinkPantries.contains { pantry in
+            pantry.stock?.contains { $0.name.lowercased() == q || $0.type.lowercased() == q } ?? false
+        }
+    }
+
+    private func geocodePlace(_ query: String) async -> SearchPlace? {
+        // Bias results toward where the user is (or New Jersey if location is unknown)
+        let center = locationManager.lastKnownLocation
+            ?? CLLocationCoordinate2D(latitude: 40.22, longitude: -74.76)
+        let region = CLCircularRegion(center: center, radius: 300_000, identifier: "search-bias")
+
+        guard let placemarks = try? await CLGeocoder().geocodeAddressString(query, in: region, preferredLocale: Locale(identifier: "en_US")),
+              let placemark = placemarks.first,
+              let location = placemark.location else { return nil }
+
+        // Only treat it as a place search if it resolved to an area (city, town, county, zip),
+        // not a random street or business that happens to contain the word.
+        guard placemark.thoroughfare == nil,
+              placemark.locality != nil || placemark.postalCode != nil
+                || placemark.subAdministrativeArea != nil else { return nil }
+
+        let name = placemark.locality ?? placemark.postalCode ?? placemark.subAdministrativeArea ?? query
+        let label = [name, placemark.administrativeArea].compactMap { $0 }.joined(separator: ", ")
+        return SearchPlace(label: label, location: location)
+    }
+
+    /// PantryLink pantries only store a text address, so geocode each one once and cache it.
+    private func geocodePantryLinkAddressesIfNeeded() async {
+        for pantry in pantryLinkPantries where pantryLinkCoordinates[pantry.id] == nil {
+            guard let address = pantry.address, !address.isEmpty,
+                  let location = try? await CLGeocoder().geocodeAddressString(address).first?.location
+            else { continue }
+            pantryLinkCoordinates[pantry.id] = location
+        }
+    }
+
+    /// Opens Apple Maps showing pantries around the searched place (or the user).
+    private func openPantrySearchInMaps() {
+        let query = searchText.trimmingCharacters(in: .whitespaces)
+        PantryMapsLauncher.openPantries(
+            near: searchPlace?.location.coordinate ?? (query.isEmpty ? locationManager.lastKnownLocation : nil),
+            placeName: query
+        )
     }
 
     // Load pantries from both API and Google Sheets
@@ -240,12 +402,14 @@ struct SearchPantryView: View {
             // Get Google Sheet pantries from LocationManager
             let allGooglePantries = locationManager.knownNJPantries
 
-            // Filter out pantries that are already on PantryLink
-            // Compare by name (case-insensitive)
-            let pantryLinkNames = Set(pantryLinkPantries.map { $0.name.lowercased() })
+            // Drop sheet entries that are really a PantryLink pantry (matched by
+            // address or by a normalized name), so each pantry only shows once.
+            let linkPantries = pantryLinkPantries
             googleSheetPantries = allGooglePantries.filter { mapItem in
-                guard let name = mapItem.name else { return false }
-                return !pantryLinkNames.contains(name.lowercased())
+                mapItem.name != nil && !linkPantries.contains { pantry in
+                    PantryMatching.isSamePantry(mapItem, pantry,
+                                                pantryLocation: locationManager.pantryLinkLocation(for: pantry))
+                }
             }
 
             isLoading = false
@@ -263,6 +427,19 @@ struct SearchPantryView: View {
             return String(address[range])
         }
         return ""
+    }
+}
+
+// Small "4.2 mi away" label shown above nearby results
+struct DistanceLabel: View {
+    let miles: Double
+
+    var body: some View {
+        Label(miles < 0.1 ? "Less than 0.1 mi away" : String(format: "%.1f mi away", miles),
+              systemImage: "location.circle.fill")
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(PL.accent)
+            .padding(.leading, PL.spacingXS)
     }
 }
 
