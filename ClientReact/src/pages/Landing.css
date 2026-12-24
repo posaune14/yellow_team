@@ -1,16 +1,4 @@
 .pl-landing {
-  --pl-cream: #fbf6ef;
-  --pl-sand: #f3e8da;
-  --pl-oat: #e8d8c4;
-  --pl-tan: #c9ab8f;
-  --pl-brown: #7a5136;
-  --pl-brown-dark: #5c3b26;
-  --pl-espresso: #33241a;
-  --pl-terracotta: #c0683a;
-  --pl-text: #3a2a1f;
-  --pl-muted: #75614f;
-  --pl-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --pl-sans: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   width: 100%;
   text-align: left;
