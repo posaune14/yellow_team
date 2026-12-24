@@ -30,7 +30,8 @@ struct Pantry: Decodable, Identifiable {
 
     /// Newest first.
     var posts: [Post] {
-        stream.sorted { ($0.createdAt ?? .distantPast) > ($1.createdAt ?? .distantPast) }
+        // The server lists them oldest first, so reversing also settles equal times.
+        stream.reversed().sorted { ($0.createdAt ?? .distantPast) > ($1.createdAt ?? .distantPast) }
     }
 }
 
@@ -53,9 +54,19 @@ struct Post: Decodable, Identifiable {
         dateText = try values.decodeIfPresent(String.self, forKey: .date) ?? ""
         createdAt = try values.decodeIfPresent(String.self, forKey: .createdAt)
             .flatMap { try? Date($0, strategy: .iso8601) }
+            ?? Self.oldDateFormat.date(from: dateText)
         // Posts from before 2.0 may not have an id yet.
         id = try values.decodeIfPresent(String.self, forKey: .id) ?? "\(dateText)-\(message)"
     }
+
+    /// Servers before 2.0 only send text such as "11/29/2026 02:32 PM", in UTC.
+    private static let oldDateFormat: DateFormatter = {
+        let format = DateFormatter()
+        format.locale = Locale(identifier: "en_US_POSIX")
+        format.timeZone = .gmt
+        format.dateFormat = "MM/dd/yyyy hh:mm a"
+        return format
+    }()
 
     /// Such as "2 days ago".
     var displayDate: String {
