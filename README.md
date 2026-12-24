@@ -1,225 +1,76 @@
 # PantryLink
 
-> **One Platform. Every Tool Your Food Bank Needs.**
+Find food pantries near you, and get an alert when one posts an update.
 
-A comprehensive food bank management platform that streamlines operations, tracks inventory, manages volunteers, and connects communities through a modern web application and iOS mobile app.
+[Website](https://pantrylink.org) · [App Store](https://apps.apple.com/us/app/pantrylink/id6754800608)
 
-**🏆 Congressional App Challenge 2025 Entry** | **🏫 Developed at The Coder School Montgomery**
+Winner of the 2025 Congressional App Challenge for New Jersey's 12th District.
 
-[![React](https://img.shields.io/badge/React-19.1.0-61DAFB?logo=react)](https://reactjs.org/)
-[![Swift](https://img.shields.io/badge/Swift-5.0-orange?logo=swift)](https://swift.org/)
-[![Flask](https://img.shields.io/badge/Flask-3.1.1-000000?logo=flask)](https://flask.palletsprojects.com/)
-[![Mantine](https://img.shields.io/badge/Mantine-8.0.2-339AF0?logo=mantine)](https://mantine.dev/)
+## How it works
 
----
+- **The app** shows nearby pantries and a stream of their posts. There is no login. Favorites are saved on the phone.
+- **The website** lets a pantry sign in, write posts and delete its own. It can't see or change another pantry's.
+- **The server** stores everything in MongoDB. When a pantry posts, it alerts phones that saved the pantry or were last seen within 10 miles of it.
 
-## 📋 Table of Contents
+| Folder | What it is | Built with |
+| --- | --- | --- |
+| `PantryLink/` | iOS app | SwiftUI, iOS 17+ |
+| `ClientReact/` | Landing page and pantry stream page | React, Mantine, Vite |
+| `server/` | API and push notifications | Flask, MongoDB, bcrypt |
 
-- [Overview](#-overview)
-- [Features](#-features)
-- [Tech Stack](#-tech-stack)
-- [Project Structure](#-project-structure)
-- [Getting Started](#-getting-started)
-- [Development](#-development)
-- [Team](#-team)
-- [Contributing](#-contributing)
+## Run it locally
 
----
+**Server** (needs Python 3.10+ and a MongoDB)
 
-## 🎯 Overview
-
-PantryLink is a full-stack food bank management solution designed to help food banks and pantries operate more efficiently. The platform provides tools for inventory tracking, volunteer scheduling, donation management, and community engagement through an intuitive web interface and mobile application.
-
-### Key Benefits
-- **Streamlined Operations**: Centralized management of all food bank activities
-- **Real-time Tracking**: Monitor inventory levels and donation status
-- **Volunteer Management**: Easy scheduling and coordination of volunteers
-- **Community Connection**: Bridge the gap between donors, volunteers, and recipients
-- **Mobile Accessibility**: iOS app for recipients and volunteers
-
----
-
-## ✨ Features
-
-### 🖥️ Web Application
-- **Modern Dashboard**: Real-time overview of food bank operations
-- **Inventory Management**: Track donations, expiration dates, and stock levels
-- **Volunteer Scheduling**: Coordinate volunteer shifts and responsibilities
-- **Donation Tracking**: Monitor incoming donations and donor information
-- **Responsive Design**: Works seamlessly across desktop and mobile devices
-
-### 📱 iOS Mobile App
-- **Native Experience**: Built with SwiftUI for optimal iOS performance
-- **Push Notifications**: Real-time alerts for urgent needs or updates
-- **Stock and Stream**: Easily Veiw the current stock of local pantries and any notifications they have viea the stream.
-
-### 🔧 Backend Services
-- **RESTful API**: Flask-based backend for data management
-- **Data Persistence**: Secure storage of inventory and user data
-- **Authentication**: Secure user authentication and authorization
-- **Real-time Updates**: WebSocket support for live data synchronization
-
----
-
-## 🛠️ Tech Stack
-
-### Frontend (Web)
-- **React 19.1.0** - Modern UI library for building interactive interfaces
-- **Mantine 8.0.2** - Comprehensive React component library
-- **Redux 4.2.1** - State management for predictable application state
-- **Framer Motion** - Animation library for smooth user interactions
-- **React Router DOM** - Client-side routing
-<!-- - **Recharts** - Data visualization and charts -->
-- **Vite** - Fast build tool and development server
-
-### Mobile (iOS)
-- **SwiftUI** - Modern declarative UI framework
-- **Swift 5.0** - Apple's programming language
-- **Xcode** - Integrated development environment
-
-### Backend
-- **Flask 3.1.1** - Lightweight Python web framework
-- **Python 3.x** - Backend programming language
-- **MongoDB** - Database management
-
-### Development Tools
-- **ESLint** - Code linting and formatting
-- **Git** - Version control
-- **npm** - Package management
-
----
-
-## 📁 Project Structure
-
-```
-yellow_team/
-├── 📱 ClientReact/                 # React web application
-│   ├── src/
-│   │   ├── components/            # Reusable UI components
-│   │   ├── pages/                 # Page components
-│   │   ├── assets/                # Static assets
-│   │   └── App.jsx               # Main application component
-│   ├── package.json              # Dependencies and scripts
-│   └── vite.config.js            # Vite configuration
-├── 📱 PantryLink/                 # iOS mobile application
-│   ├── PantryLink/
-│   │   ├── PantryLinkApp.swift   # Main app entry point
-│   │   ├── HomeView.swift        # Home screen
-│   │   ├── NavView.swift         # Navigation
-│   │   └── StreamView.swift      # Data streaming
-│   └── PantryLink.xcodeproj/     # Xcode project files
-├── 🖥️ server/                     # Flask backend
-│   ├── run.py                    # Server entry point
-│   └── requirements.txt          # Python dependencies
-└── 📄 README.md                  # Project documentation
-```
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- **Node.js** (v18 or higher)
-- **Python** (v3.8 or higher)
-- **Xcode** (for iOS development, macOS only)
-- **Git**
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/your-username/yellow_team.git
-   cd yellow_team
-   ```
-
-2. **Set up the Web Application**
-   ```bash
-   cd ClientReact
-   npm install
-   npm run dev
-   ```
-   The web app will be available at `http://localhost:5173`
-
-3. **Set up the Backend Server**
-   ```bash
-   cd ../server
-   pip install -r requirements.txt
-   python run.py
-   ```
-   The server will run on `http://localhost:3000`
-
-4. **Set up the iOS App** (macOS only)
-   ```bash
-   cd ../PantryLink
-   open PantryLink.xcodeproj
-   ```
-   Open the project in Xcode and run on simulator or device.
-
----
-
-## 💻 Development
-
-### Available Scripts
-
-#### Web Application (ClientReact/)
 ```bash
-npm run dev          # Start development server
-npm run build        # Build for production
-npm run preview      # Preview production build
-npm run lint         # Run ESLint
+cd server
+python3 -m venv venv && source venv/bin/activate
+pip install -r requirements-dev.txt
+cp .env.example .env   # then fill in URI
+python run.py          # http://localhost:3000
 ```
 
-#### Backend Server (server/)
+**Website** (needs Node 18+)
+
 ```bash
-python run.py        # Start Flask development server
+cd ClientReact
+npm install
+echo "VITE_API_BASE_URL=http://localhost:3000" > .env.local   # leave out to use the live server
+npm run dev            # http://localhost:5173
 ```
 
+**App**: open `PantryLink/PantryLink.xcodeproj` and run. It uses the live server unless you add the launch argument
+`-API_BASE_URL http://localhost:3000` to the scheme.
 
-## 👥 Team
+## Tests
 
-**Yellow Team** - Building the future of food bank management
+```bash
+cd server && pytest                               # needs MongoDB; set TEST_MONGO_URI if it isn't on localhost
+cd ClientReact && npm run lint && npm run build
+```
 
-**🏫 The Coder School Montgomery** | **🏆 Congressional App Challenge 2025**
+GitHub runs both on every pull request.
 
-| Member | Role | Contributions |
-|--------|------|---------------|
-| **Nupur** | Frontend Developer | IOS UI/UX design |
-| [**Josh**](https://www.joshuasambol.com) | Full Stack Developer | React website, IOS UI/UX design, Backend API connections, Redux |
-| **Naisha** | Full Stack Developer | Database Design, IOS UI/UX |
-| **Michael Youtz** | Full Stack Developer | Flask server, Backend Schema and Routes, IOS UI/UX |
+## Making changes
 
-### Team Values
-- **Collaboration**: Working together to solve complex problems
-- **Innovation**: Creating cutting-edge solutions for food security
-- **Impact**: Making a real difference in communities
-- **Quality**: Delivering robust, user-friendly applications
+1. Branch from `development`: `feature/...`, `fix/...` or `chore/...`
+2. Open a pull request into `development`
+3. `development` is merged into `main` for each release
 
-### About the Project
-This project was developed as part of **The Coder School Montgomery**'s advanced coding program and is our entry for the **2025 Congressional App Challenge**. The challenge encourages students to create innovative applications that solve real-world problems in their communities. PantryLink addresses the critical need for efficient food bank management systems to better serve communities facing food insecurity.
+## Deploying
 
----
+The server runs on Render with `gunicorn "app:create_app()"`. Its settings are listed in
+[`server/.env.example`](server/.env.example). Two matter most:
 
-## 🙏 Acknowledgments
+- `JWT_SECRET_KEY`: the server won't start on Render without it.
+- `APNS_BUNDLE_ID`: must be `com.tcsm.pantrylink`, the App Store app's ID. Otherwise Apple rejects every alert with
+  `DeviceTokenNotForTopic`.
 
-- **Mantine Team** for the excellent React component library
-- **React Community** for the amazing ecosystem
-- **Apple** for SwiftUI and iOS development tools
-- **Flask Community** for the lightweight web framework
-- **The Coder School** for managing and supporting our project
----
+After each post, the server log shows how many alerts were sent and Apple's reason for any that failed.
 
-## 📞 Contact
+`server/app/routes/legacy_routes.py` only supports app version 1.3. Delete it once 2.0 is live.
 
-- **Project Link**: [https://github.com/posaune14/yellow_team](https://github.com/posaune14/yellow_team)
-- **Issues**: [https://github.com/posaune14/yellow_team/issues](https://github.com/posaune14/yellow_team/issues)
+## Team
 
----
-
-<div align="center">
-
-**Made with ❤️ by Yellow Team**
-
-*Empowering food pantries, one community at a time*
-
-</div>
+Joshua Sambol, Nipur Bhavsar, Michael Youtz and Naisha Singh, the Yellow Team at theCoderSchool Montgomery. Special thanks
+to our teacher, Sina Hernandez.
