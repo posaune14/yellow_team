@@ -17,7 +17,7 @@
   font-weight: 600;
 }
 
-.pl-landing a { color: inherit; }
+:where(.pl-landing a) { color: inherit; }
 
 .pl-ribbon {
   background: var(--pl-espresso);
@@ -44,15 +44,6 @@
 }
 .pl-nav-links a:hover { color: var(--pl-brown-dark); }
 
-.pl-eyebrow {
-  font-family: var(--pl-sans);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 0.78rem;
-  font-weight: 800;
-  color: var(--pl-terracotta);
-}
-
 .pl-hero-photo {
   position: relative;
 }
@@ -70,19 +61,6 @@
 }
 .pl-hero-photo > * { position: relative; z-index: 1; }
 
-.pl-note {
-  position: absolute;
-  z-index: 2;
-  left: -12px;
-  bottom: 28px;
-  background: #fffaf3;
-  border: 1px solid var(--pl-oat);
-  border-radius: 14px;
-  padding: 0.75rem 1rem;
-  box-shadow: 0 12px 30px -16px rgba(51, 36, 26, 0.5);
-  max-width: 230px;
-}
-
 .pl-section-sand { background: var(--pl-sand); }
 .pl-section-dark {
   background: var(--pl-espresso);
@@ -91,43 +69,26 @@
 .pl-section-dark h2,
 .pl-section-dark h3 { color: #fbf1e4; }
 
-.pl-feature-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  background: var(--pl-oat);
-  color: var(--pl-brown-dark);
-}
-
-.pl-screenshot {
-  border-radius: 18px;
-  background: #fffaf3;
-  border: 1px solid var(--pl-oat);
-  padding: 0.75rem;
-}
-
 .pl-phones {
-  display: flex;
-  gap: 1rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: 0.5rem;
-  scrollbar-width: thin;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  margin-top: 3rem;
 }
-.pl-phones figure {
-  margin: 0;
-  flex: 0 0 auto;
-  width: 210px;
-  scroll-snap-align: start;
+.pl-phones figure { margin: 0; }
+.pl-phones img {
+  display: block;
+  width: 100%;
+  max-width: 270px;
+  height: auto;
+  box-sizing: border-box;
+  border: 8px solid var(--pl-espresso);
+  border-radius: 40px;
 }
-.pl-phones figcaption {
-  font-size: 0.85rem;
-  color: #cdb8a2;
-  text-align: center;
-  margin-top: 0.25rem;
-}
+.pl-phones figcaption { margin-top: 1.25rem; max-width: 300px; }
+
+.pl-appstore { display: inline-block; margin-top: 3rem; }
+.pl-appstore img { display: block; width: 160px; height: 50px; object-fit: cover; }
 
 .pl-partner {
   display: flex;
@@ -158,40 +119,19 @@
 }
 .pl-footer a { color: #f1e4d3; }
 
-@media (max-width: 768px) {
-  .pl-hero-photo::before { inset: 14px -8px -10px 14px; }
-  .pl-note { left: 8px; bottom: 12px; }
-  .pl-phones figure { width: 170px; }
-}
-
-@media (min-width: 62em) {
-  .pl-volunteer-copy { order: 1 !important; }
-}
-
-/* ---------- Mobile condensing ---------- */
-.pl-phones { margin-top: 56px; }
-
 @media (max-width: 47.99em) {
-  .pl-desk, .pl-desk-block { display: none !important; }
+  .pl-desk { display: none; }
   .pl-ribbon { font-size: 0.8rem; padding: 0.45rem 1rem; }
-  .pl-hero-photo img { border-radius: 20px 20px 20px 64px; max-height: 240px; object-fit: cover; }
-  .pl-hero-photo::before { border-radius: 20px 20px 20px 64px; }
-  .pl-hero-ctas .mantine-Button-root { padding-inline: 12px; }
-  .pl-screenshot { padding: 0.4rem; border-radius: 12px; }
-  .pl-phones { margin-top: 20px; gap: 0.75rem; margin-inline: -16px; padding-inline: 16px; }
-  .pl-phones figure { width: 150px; }
-  .pl-phones figcaption { font-size: 0.75rem; }
+  .pl-hero-photo img { border-radius: 20px 20px 20px 64px; max-height: 260px; object-fit: cover; }
+  .pl-hero-photo::before { inset: 14px -8px -10px 14px; border-radius: 20px 20px 20px 64px; }
+  .pl-phones { grid-template-columns: 1fr; gap: 2.5rem; margin-top: 1.5rem; }
+  .pl-phones figure { display: grid; grid-template-columns: 42% 1fr; gap: 1.25rem; align-items: center; }
+  .pl-phones img { border-width: 5px; border-radius: 24px; }
+  .pl-phones figcaption { margin-top: 0; }
   .pl-partner { padding: 1rem 0.75rem; gap: 0.5rem; border-radius: 14px; }
   .pl-partner img { height: 40px !important; }
-  .pl-span-mobile { grid-column: 1 / -1; flex-direction: row; }
-  .pl-footer .mantine-Container-root { padding-block: 24px; }
+  .pl-span-mobile { grid-column: 1 / -1; }
 }
-
-.pl-sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-}
-.pl-typewriter { min-height: 2.6rem; display: flex; align-items: center; }
 
 .pl-award-photo { margin: 0; }
 .pl-award-photo img {

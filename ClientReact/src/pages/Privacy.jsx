@@ -1,160 +1,57 @@
-import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
-import { Button, Text, Container, Paper, Group, Title, Stack, List, Anchor } from "@mantine/core";
-import { useMediaQuery } from "@mantine/hooks";
-import { IconArrowLeft } from "@tabler/icons-react";
+import Page from '../components/Page'
 
-function Privacy() {
-    const navigate = useNavigate();
-    const isMobile = useMediaQuery('(max-width: 768px)');
+export default function Privacy() {
+  return (
+    <Page title="Privacy Policy">
+      <p>Last updated: December 24, 2026</p>
+      <p>
+        PantryLink collects as little as it can. You don&apos;t need an account to use the app. We don&apos;t sell your
+        information, show ads or track you.
+      </p>
 
-    return (
-        <div style={{ 
-            minHeight: '100vh', 
-            backgroundColor: '#f5f5f5',
-            padding: isMobile ? '20px 10px' : '40px 20px'
-        }}>
-            <Container size="md" py="xl">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                >
-                    <Paper
-                        p={isMobile ? "md" : "xl"}
-                        radius="lg"
-                        shadow="md"
-                        style={{
-                            backgroundColor: 'white',
-                            maxWidth: '900px',
-                            margin: '0 auto'
-                        }}
-                    >
-                        <Stack gap="lg">
-                            {/* Header with back button */}
-                            <Group>
-                                <Button
-                                    variant="subtle"
-                                    leftSection={<IconArrowLeft size={18} />}
-                                    onClick={() => navigate(-1)}
-                                    style={{ paddingLeft: 0 }}
-                                >
-                                    Back
-                                </Button>
-                            </Group>
+      <h2>If you use the iOS app</h2>
+      <p>The pantries you save and your alert setting are kept on your phone. If you allow notifications, we also store:</p>
+      <ul>
+        <li>A notification token from Apple, which lets us send alerts to your phone</li>
+        <li>The list of pantries you saved</li>
+        <li>
+          Your approximate location from the last time you used the app, if you allow location. It is rounded to about
+          half a mile before it leaves your phone.
+        </li>
+      </ul>
+      <p>
+        We use these only to decide which alerts to send you: posts from pantries you saved, or that are within 10 miles.
+        Each update replaces the last one, so we don&apos;t keep a history of where you have been.
+      </p>
+      <p>
+        If you turn off alerts in the app&apos;s settings, we erase your location. If you turn off location access, we
+        erase it the next time you open the app. If you delete the app, we delete your record after Apple tells us that
+        your phone can no longer be reached.
+      </p>
+      <p>
+        Your phone uses Apple Maps to find pantries and places, under{' '}
+        <a href="https://www.apple.com/legal/privacy/">Apple&apos;s privacy policy</a>. The list of other pantries comes
+        from Google Sheets.
+      </p>
 
-                            {/* Title */}
-                            <Title order={1} size={isMobile ? "h2" : "h1"} fw={700} c="dark">
-                                Privacy Policy
-                            </Title>
+      <h2>If you run a pantry</h2>
+      <p>
+        We store your username, your password in scrambled (hashed) form, and your pantry&apos;s name, address, email,
+        phone number, website and posts. Everything except your username and password is public in the app. We look up
+        your address with the US Census Bureau to place your pantry on the map.
+      </p>
 
-                            <Text c="dimmed" size="sm">
-                                <b>Last updated:</b> 12/28/2025
-                            </Text>
+      <h2>Older versions of the app</h2>
+      <p>
+        Before version 2.0, people could create accounts and sign up to volunteer. The app no longer collects this. To
+        have your old account or volunteer information deleted, email us.
+      </p>
 
-                            <Text size="md" style={{ lineHeight: 1.6 }}>
-                                <b>PantryLink values your privacy.</b> This Privacy Policy explains what information we collect and how we use it.
-                            </Text>
-
-                            {/* Information We Collect */}
-                            <div>
-                                <Title order={2} size="h3" fw={600} mb="sm" c="dark">
-                                    Information We Collect
-                                </Title>
-                                <Text size="md" mb="xs" style={{ lineHeight: 1.6 }}>
-                                    PantryLink only collects information that users voluntarily provide. This may include:
-                                </Text>
-                                <List spacing="xs" mb="md" size="md" withPadding>
-                                    <List.Item>
-                                        <Text span>
-                                            Information entered on the <b>sign-up page</b> (if you choose to create an account)
-                                        </Text>
-                                    </List.Item>
-                                    <List.Item>
-                                        <Text span>
-                                            Information entered on <b>volunteer forms</b>
-                                        </Text>
-                                    </List.Item>
-                                </List>
-                                <Text size="md" style={{ lineHeight: 1.6 }}>
-                                    Creating an account is <b>optional</b>. You may use PantryLink as a guest without signing up.
-                                </Text>
-                            </div>
-
-                            {/* How We Use Information */}
-                            <div>
-                                <Title order={2} size="h3" fw={600} mb="sm" c="dark">
-                                    How We Use Information
-                                </Title>
-                                <Text size="md" mb="xs" style={{ lineHeight: 1.6 }}>
-                                    We use the information you provide solely to:
-                                </Text>
-                                <List spacing="xs" mb="md" size="md" withPadding>
-                                    <List.Item>
-                                        <Text span>Operate and improve the PantryLink app</Text>
-                                    </List.Item>
-                                    <List.Item>
-                                        <Text span>Connect volunteers with pantries when applicable</Text>
-                                    </List.Item>
-                                </List>
-                                <Text size="md" fw={600} style={{ lineHeight: 1.6, color: '#d32f2f' }}>
-                                    We do not sell, rent, or share your personal information with third parties.
-                                </Text>
-                            </div>
-
-                            {/* Data Storage and Security */}
-                            <div>
-                                <Title order={2} size="h3" fw={600} mb="sm" c="dark">
-                                    Data Storage and Security
-                                </Title>
-                                <Text size="md" style={{ lineHeight: 1.6 }}>
-                                    All information is stored in a secure database. We take reasonable measures to protect your data from unauthorized access.
-                                </Text>
-                            </div>
-
-                            {/* Guest Usage */}
-                            <div>
-                                <Title order={2} size="h3" fw={600} mb="sm" c="dark">
-                                    Guest Usage
-                                </Title>
-                                <Text size="md" style={{ lineHeight: 1.6 }}>
-                                    If you use PantryLink as a guest, we do not collect personal information beyond what is necessary for basic app functionality.
-                                </Text>
-                            </div>
-
-                            {/* Changes to This Policy */}
-                            <div>
-                                <Title order={2} size="h3" fw={600} mb="sm" c="dark">
-                                    Changes to This Policy
-                                </Title>
-                                <Text size="md" style={{ lineHeight: 1.6 }}>
-                                    We may update this Privacy Policy from time to time. Any changes will be reflected in the app.
-                                </Text>
-                            </div>
-
-                            {/* Contact */}
-                            <div>
-                                <Title order={2} size="h3" fw={600} mb="sm" c="dark">
-                                    Contact
-                                </Title>
-                                <Text size="md" style={{ lineHeight: 1.6 }}>
-                                    If you have questions about this Privacy Policy, please contact us at:
-                                    <br />
-                                    <Anchor 
-                                        href="mailto:montgomery@thecoderschool.com" 
-                                        fw={600}
-                                        style={{ color: '#228be6' }}
-                                    >
-                                        montgomery@thecoderschool.com
-                                    </Anchor>
-                                </Text>
-                            </div>
-                        </Stack>
-                    </Paper>
-                </motion.div>
-            </Container>
-        </div>
-    );
+      <h2>Changes and contact</h2>
+      <p>
+        If this policy changes, we&apos;ll update this page. Questions? Email{' '}
+        <a href="mailto:montgomery@thecoderschool.com">montgomery@thecoderschool.com</a>.
+      </p>
+    </Page>
+  )
 }
-
-export default Privacy;

@@ -60,3 +60,11 @@ html, body {
 .pl-posts { list-style: none; margin: 0; padding: 0; }
 .pl-posts > li { padding: 1.1rem 0; border-top: 1px solid var(--pl-oat); }
 .pl-post-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+
+/* Text pages */
+.pl-prose { line-height: 1.65; }
+.pl-prose h2 { font-family: var(--pl-serif); font-weight: 600; font-size: 1.4rem; margin: 2.25rem 0 0.5rem; }
+.pl-prose p { margin: 0.75rem 0; }
+.pl-prose ul { margin: 0.75rem 0; padding-left: 1.25rem; }
+.pl-prose li { margin: 0.35rem 0; }
+.pl-prose a { color: var(--pl-brown); font-weight: 700; }
