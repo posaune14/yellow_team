@@ -21,7 +21,7 @@ struct StreamView: View {
     private var items: [Item] {
         store.pantries
             .filter { filter == .all || alerts.isFavorite($0.id) || isNearby($0) }
-            .flatMap { pantry in pantry.stream.map { Item(pantry: pantry, post: $0) } }
+            .flatMap { pantry in pantry.posts.map { Item(pantry: pantry, post: $0) } }
             .sorted { ($0.post.createdAt ?? .distantPast) > ($1.post.createdAt ?? .distantPast) }
     }
 
