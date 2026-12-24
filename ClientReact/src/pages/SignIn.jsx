@@ -1,27 +1,17 @@
-import SigninBox from "../components/SigninBox";
-import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion"
-import { Button } from "@mantine/core";
-function SignIn() {
-    const navigate = useNavigate();
+import { Link } from 'react-router-dom'
+import { Anchor, PasswordInput, Text, TextInput } from '@mantine/core'
+import AuthPage from '../components/AuthPage'
 
-    useEffect(() => {
-        const token = localStorage.getItem('token');
-        if (token) {
-            navigate('/dashboard');
-        }
-    }, [navigate]);
-
-    return (
-        <div style={{ backgroundColor: '#917F7B', display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', width: '100vw' }}>
-            <motion.div
-            initial={{y:-500}}
-            animate={{y:0}}
-            transition={{duration: 1, type: 'spring', stiffness: 200}}>
-                <SigninBox />
-            </motion.div>
-        </div>
-    );
+export default function SignIn() {
+  return (
+    <AuthPage
+      title="Pantry sign in"
+      submitLabel="Sign in"
+      path="/pantry/login"
+      footer={<Text>New to PantryLink? <Anchor component={Link} to="/signup" fw={700}>Add your pantry</Anchor></Text>}
+    >
+      <TextInput name="username" label="Username" size="md" autoComplete="username" autoCapitalize="none" required />
+      <PasswordInput name="password" label="Password" size="md" autoComplete="current-password" required />
+    </AuthPage>
+  )
 }
-export default SignIn;

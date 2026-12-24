@@ -1,130 +1,67 @@
-"""
-Routes for managing device tokens for push notifications.
-"""
+"""Phones that want alerts. There are no user accounts, just a device token."""
 
-from flask import Blueprint, jsonify, current_app, request
-from app.models.device_token import DeviceTokenModel
+import re
 
-device_routes = Blueprint("device_routes", __name__)
+from bson import ObjectId
+from flask import Blueprint, current_app, jsonify
+
+from app.validation import ValidationError, json_body
+
+blueprint = Blueprint("device_routes", __name__)
+
+MAX_FAVORITES = 200
 
 
-@device_routes.route("/register", methods=["POST"])
+def _token(data):
+    token = data.get("device_token")
+    if not isinstance(token, str) or not re.fullmatch(r"[0-9a-fA-F]{32,200}", token):
+        raise ValidationError("Invalid device token")
+    return token
+
+
+def _favorites(value):
+    if not isinstance(value, list) or len(value) > MAX_FAVORITES:
+        raise ValidationError("favorites must be a list of pantry ids")
+    if not all(isinstance(i, str) and ObjectId.is_valid(i) for i in value):
+        raise ValidationError("favorites must be a list of pantry ids")
+    return value
+
+
+def _location(value):
+    """Rounded to 2 decimals (about half a mile) so we never store an exact spot."""
+    try:
+        latitude, longitude = float(value["latitude"]), float(value["longitude"])
+    except (KeyError, TypeError, ValueError):
+        raise ValidationError("location needs a latitude and longitude")
+    if not (-90 <= latitude <= 90 and -180 <= longitude <= 180):
+        raise ValidationError("location is out of range")
+    return {"type": "Point", "coordinates": [round(longitude, 2), round(latitude, 2)]}
+
+
+@blueprint.post("/register")
 def register_device():
     """
-    Register a device token for push notifications.
-    
-    Body:
-        device_token: The APNs device token (required)
-        username: Optional username to associate with the token
-        
-    Returns:
-        201: Token registered successfully
-        400: Missing device token
+    Body: device_token, and optionally favorites, location, alerts_enabled.
+    A missing key leaves the saved value alone. "location": null erases it.
+    App version 1.3 only sends its token, so it gets no alerts until it updates.
     """
-    try:
-        data = request.get_json() or {}
-        device_token = data.get("device_token")
-        username = data.get("username")
-        
-        if not device_token:
-            return jsonify({"message": "device_token is required"}), 400
-        
-        # Validate token format (should be 64 hex characters for APNs)
-        if not isinstance(device_token, str) or len(device_token) < 32:
-            return jsonify({"message": "Invalid device token format"}), 400
-        
-        model = DeviceTokenModel(current_app.mongo)
-        success = model.register_token(device_token, username)
-        
-        if success:
-            return jsonify({"message": "Device registered successfully"}), 201
-        else:
-            return jsonify({"message": "Failed to register device"}), 500
-            
-    except Exception as e:
-        return jsonify({"message": "Error registering device", "error": str(e)}), 400
+    data = json_body()
+    token = _token(data)
+
+    fields = {}
+    if "favorites" in data:
+        fields["favorites"] = _favorites(data["favorites"])
+    if "alerts_enabled" in data:
+        fields["alerts_enabled"] = data["alerts_enabled"] is True
+    if data.get("location") is not None:
+        fields["location"] = _location(data["location"])
+    clear_location = "location" in data and data["location"] is None
+
+    current_app.devices.register(token, fields, clear_location)
+    return jsonify({"message": "Device registered"}), 201
 
 
-@device_routes.route("/unregister", methods=["POST"])
+@blueprint.post("/unregister")
 def unregister_device():
-    """
-    Unregister a device token (stop receiving notifications).
-    
-    Body:
-        device_token: The APNs device token to remove
-        
-    Returns:
-        200: Token removed successfully
-        400: Missing device token
-        404: Token not found
-    """
-    try:
-        data = request.get_json() or {}
-        device_token = data.get("device_token")
-        
-        if not device_token:
-            return jsonify({"message": "device_token is required"}), 400
-        
-        model = DeviceTokenModel(current_app.mongo)
-        success = model.unregister_token(device_token)
-        
-        if success:
-            return jsonify({"message": "Device unregistered successfully"}), 200
-        else:
-            return jsonify({"message": "Device token not found"}), 404
-            
-    except Exception as e:
-        return jsonify({"message": "Error unregistering device", "error": str(e)}), 400
-
-
-@device_routes.route("/update-user", methods=["POST"])
-def update_device_user():
-    """
-    Associate a device token with a user (call after login).
-    
-    Body:
-        device_token: The APNs device token
-        username: The username to associate
-        
-    Returns:
-        200: Token updated successfully
-        400: Missing required fields
-    """
-    try:
-        data = request.get_json() or {}
-        device_token = data.get("device_token")
-        username = data.get("username")
-        
-        if not device_token or not username:
-            return jsonify({"message": "device_token and username are required"}), 400
-        
-        model = DeviceTokenModel(current_app.mongo)
-        success = model.update_token_user(device_token, username)
-        
-        if success:
-            return jsonify({"message": "Device user updated successfully"}), 200
-        else:
-            # Token might not exist yet, try registering it
-            success = model.register_token(device_token, username)
-            if success:
-                return jsonify({"message": "Device registered with user"}), 201
-            return jsonify({"message": "Failed to update device"}), 404
-            
-    except Exception as e:
-        return jsonify({"message": "Error updating device user", "error": str(e)}), 400
-
-
-@device_routes.route("/count", methods=["GET"])
-def get_device_count():
-    """
-    Get the count of registered devices (for admin/debugging).
-    
-    Returns:
-        200: Count of active device tokens
-    """
-    try:
-        model = DeviceTokenModel(current_app.mongo)
-        count = model.get_token_count()
-        return jsonify({"count": count}), 200
-    except Exception as e:
-        return jsonify({"message": "Error getting device count", "error": str(e)}), 400
+    current_app.devices.remove([_token(json_body())])
+    return jsonify({"message": "Device unregistered"})

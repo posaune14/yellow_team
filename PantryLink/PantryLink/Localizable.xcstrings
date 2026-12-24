@@ -1,0 +1,888 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%.1f miles away" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "a %.1f millas"
+          }
+        }
+      }
+    },
+    "%@\n%@, %@ %@" : {
+      "shouldTranslate" : false
+    },
+    "%@, %@" : {
+      "shouldTranslate" : false
+    },
+    "%lld results found" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld result found"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld results found"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld resultado encontrado"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld resultados encontrados"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "About" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acerca de"
+          }
+        }
+      }
+    },
+    "Address" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dirección"
+          }
+        }
+      }
+    },
+    "All" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todas"
+          }
+        }
+      }
+    },
+    "Allow notifications" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir notificaciones"
+          }
+        }
+      }
+    },
+    "Allow notifications in Settings" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir notificaciones en Ajustes"
+          }
+        }
+      }
+    },
+    "Call %@ at %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llamar a %1$@ al %2$@"
+          }
+        }
+      }
+    },
+    "Congressional App Challenge winner, 2025" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganadora del Congressional App Challenge 2025"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listo"
+          }
+        }
+      }
+    },
+    "Email" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correo electrónico"
+          }
+        }
+      }
+    },
+    "Find Pantries in Maps" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar despensas en Mapas"
+          }
+        }
+      }
+    },
+    "Find food near you" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encuentra comida cerca de ti"
+          }
+        }
+      }
+    },
+    "Finding your location..." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando tu ubicación..."
+          }
+        }
+      }
+    },
+    "Get Directions" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo llegar"
+          }
+        }
+      }
+    },
+    "Get Started" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comenzar"
+          }
+        }
+      }
+    },
+    "Get an alert when a pantry you saved, or one within 10 miles, posts an update. You can turn alerts off at any time." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recibe un aviso cuando una despensa que guardaste, o una a menos de 10 millas, publique una novedad. Puedes desactivar los avisos cuando quieras."
+          }
+        }
+      }
+    },
+    "Get directions to %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo llegar a %@"
+          }
+        }
+      }
+    },
+    "Joshua Sambol" : {
+      "shouldTranslate" : false
+    },
+    "Know when there's news" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entérate de las novedades"
+          }
+        }
+      }
+    },
+    "Loading posts..." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cargando publicaciones..."
+          }
+        }
+      }
+    },
+    "Loading..." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cargando..."
+          }
+        }
+      }
+    },
+    "Location is turned off" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ubicación está desactivada"
+          }
+        }
+      }
+    },
+    "Looking for pantries near you..." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando despensas cerca de ti..."
+          }
+        }
+      }
+    },
+    "Looking for pantries..." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando despensas..."
+          }
+        }
+      }
+    },
+    "Made with ❤️ by the Yellow Team" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hecho con ❤️ por el Yellow Team"
+          }
+        }
+      }
+    },
+    "Map showing the pantry's location" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapa con la ubicación de la despensa"
+          }
+        }
+      }
+    },
+    "More info" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más información"
+          }
+        }
+      }
+    },
+    "Name, city, or zip code" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre, ciudad o código postal"
+          }
+        }
+      }
+    },
+    "Next" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siguiente"
+          }
+        }
+      }
+    },
+    "No pantries found" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se encontraron despensas"
+          }
+        }
+      }
+    },
+    "No posts yet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay publicaciones"
+          }
+        }
+      }
+    },
+    "No posts yet. Save this pantry to get an alert when it posts." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay publicaciones. Guarda esta despensa para recibir un aviso cuando publique."
+          }
+        }
+      }
+    },
+    "Not on PantryLink yet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no está en PantryLink"
+          }
+        }
+      }
+    },
+    "Not provided" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No proporcionado"
+          }
+        }
+      }
+    },
+    "Nothing here yet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay nada aquí"
+          }
+        }
+      }
+    },
+    "On PantryLink · tap to see posts" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En PantryLink · toca para ver sus publicaciones"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Configuración"
+          }
+        }
+      }
+    },
+    "Open website for %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir el sitio web de %@"
+          }
+        }
+      }
+    },
+    "Other Pantries" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otras despensas"
+          }
+        }
+      }
+    },
+    "Page %lld of %lld" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Página %1$lld de %2$lld"
+          }
+        }
+      }
+    },
+    "Pantries" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Despensas"
+          }
+        }
+      }
+    },
+    "Pantries near %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Despensas cerca de %@"
+          }
+        }
+      }
+    },
+    "Pantries near you" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Despensas cerca de ti"
+          }
+        }
+      }
+    },
+    "Pantry %lld of %lld — swipe to see more" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Despensa %1$lld de %2$lld. Desliza para ver más"
+          }
+        }
+      }
+    },
+    "Pantry %lld of %lld. Swipe left or right to browse pantries." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Despensa %1$lld de %2$lld. Desliza a la izquierda o a la derecha para ver más despensas."
+          }
+        }
+      }
+    },
+    "Pantry alerts" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avisos de despensas"
+          }
+        }
+      }
+    },
+    "Pantry not found" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Despensa no encontrada"
+          }
+        }
+      }
+    },
+    "PantryLink" : {
+      "shouldTranslate" : false
+    },
+    "PantryLink Pantries" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Despensas de PantryLink"
+          }
+        }
+      }
+    },
+    "Phone" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teléfono"
+          }
+        }
+      }
+    },
+    "Please check back soon." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuelve a consultar pronto."
+          }
+        }
+      }
+    },
+    "Please check your internet connection and try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa tu conexión a internet e inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "Posts" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publicaciones"
+          }
+        }
+      }
+    },
+    "Posts from pantries you save, or that are within 10 miles, show up here." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aquí aparecen las publicaciones de las despensas que guardas o que están a menos de 10 millas."
+          }
+        }
+      }
+    },
+    "Privacy Policy" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Política de privacidad"
+          }
+        }
+      }
+    },
+    "Remove %@ from saved pantries" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitar %@ de las despensas guardadas"
+          }
+        }
+      }
+    },
+    "Save %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar %@"
+          }
+        }
+      }
+    },
+    "Save one to get its alerts." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda una para recibir sus avisos."
+          }
+        }
+      }
+    },
+    "Save your pantries" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda tus despensas"
+          }
+        }
+      }
+    },
+    "Saved & nearby" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardadas y cercanas"
+          }
+        }
+      }
+    },
+    "Saved pantries" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Despensas guardadas"
+          }
+        }
+      }
+    },
+    "Search Pantries" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar despensas"
+          }
+        }
+      }
+    },
+    "Search by name, city, or zip code" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Busca por nombre, ciudad o código postal"
+          }
+        }
+      }
+    },
+    "See the food pantries closest to you, with directions and phone numbers. We'll ask to use your location to find them." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mira las despensas de alimentos más cercanas, con indicaciones y números de teléfono. Te pediremos usar tu ubicación para encontrarlas."
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes"
+          }
+        }
+      }
+    },
+    "Show All Posts" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver todas las publicaciones"
+          }
+        }
+      }
+    },
+    "Show posts from" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar publicaciones de"
+          }
+        }
+      }
+    },
+    "Shows details about this pantry" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muestra detalles de esta despensa"
+          }
+        }
+      }
+    },
+    "Sorted by distance, within %lld miles." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordenadas por distancia, a menos de %lld millas."
+          }
+        }
+      }
+    },
+    "Stream" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novedades"
+          }
+        }
+      }
+    },
+    "Tap for details" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca para ver detalles"
+          }
+        }
+      }
+    },
+    "Tap the heart on a pantry to save it. You don't need an account." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca el corazón de una despensa para guardarla. No necesitas una cuenta."
+          }
+        }
+      }
+    },
+    "These pantries don't post on PantryLink yet." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estas despensas aún no publican en PantryLink."
+          }
+        }
+      }
+    },
+    "This pantry can't post updates or send alerts here yet. You can call ahead to check its hours." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta despensa aún no puede publicar novedades ni enviar avisos aquí. Puedes llamar antes para confirmar su horario."
+          }
+        }
+      }
+    },
+    "This pantry is no longer on PantryLink." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta despensa ya no está en PantryLink."
+          }
+        }
+      }
+    },
+    "To show pantries near you, please allow location access. Tap the button below, then choose Location and select \"While Using the App\"." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para mostrar despensas cerca de ti, permite el acceso a tu ubicación. Toca el botón de abajo, elige Ubicación y selecciona \"Mientras se usa la app\"."
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar"
+          }
+        }
+      }
+    },
+    "Uh oh! We cannot locate any pantries near you." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¡Ups! No encontramos despensas cerca de ti."
+          }
+        }
+      }
+    },
+    "Unknown Pantry" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Despensa desconocida"
+          }
+        }
+      }
+    },
+    "We couldn't load pantries" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No pudimos cargar las despensas"
+          }
+        }
+      }
+    },
+    "We couldn't load the stream" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No pudimos cargar las novedades"
+          }
+        }
+      }
+    },
+    "We couldn't load this pantry" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No pudimos cargar esta despensa"
+          }
+        }
+      }
+    },
+    "Website" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sitio web"
+          }
+        }
+      }
+    },
+    "You can still find food pantries in your area using Apple Maps." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún puedes encontrar despensas de alimentos en tu zona con Apple Maps."
+          }
+        }
+      }
+    },
+    "You get an alert when a pantry you saved, or one within 10 miles of where you last opened the app, posts an update. Your saved pantries are kept on this phone. While alerts are on, PantryLink also stores them with your approximate location so it knows who to alert." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recibes un aviso cuando publica una novedad una despensa que guardaste, o una a menos de 10 millas de donde abriste la app por última vez. Tus despensas guardadas se conservan en este teléfono. Mientras los avisos están activados, PantryLink también las guarda junto con tu ubicación aproximada para saber a quién avisar."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
