@@ -1,28 +1,26 @@
-import SignupBox from "../components/SignupBox";
-import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion"
+import { Link } from 'react-router-dom'
+import { Anchor, PasswordInput, Text, TextInput } from '@mantine/core'
+import AuthPage from '../components/AuthPage'
+import PantryFields from '../components/PantryFields'
 
-function SignUp() {
-    const navigate = useNavigate();
-
-    useEffect(() => {
-        const token = localStorage.getItem('token');
-        if (token) {
-            navigate('/dashboard');
-        }
-    }, [navigate]);
-
-    return (
-        <div style={{ backgroundColor: '#917F7B', display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', width: '100%', padding: '1rem 0', boxSizing: 'border-box', overflowX: 'hidden' }}>
-            <motion.div
-            initial={{y:-500}}
-            animate={{y:0}}
-            transition={{duration: 1, type: 'spring', stiffness: 200}}>
-                <SignupBox />
-            </motion.div>
-        </div>
-    );
+function checkPasswords({ confirm, ...values }) {
+  if (values.password !== confirm) throw new Error("The two passwords don't match")
+  return values
 }
 
-export default SignUp;
+export default function SignUp() {
+  return (
+    <AuthPage
+      title="Add your pantry"
+      submitLabel="Create account"
+      path="/pantry/create"
+      prepare={checkPasswords}
+      footer={<Text>Already have an account? <Anchor component={Link} to="/signin" fw={700}>Sign in</Anchor></Text>}
+    >
+      <PantryFields />
+      <TextInput name="username" label="Username" maxLength={60} autoComplete="username" autoCapitalize="none" required />
+      <PasswordInput name="password" label="Password" description="At least 8 characters" minLength={8} autoComplete="new-password" required />
+      <PasswordInput name="confirm" label="Confirm password" minLength={8} autoComplete="new-password" required />
+    </AuthPage>
+  )
+}
