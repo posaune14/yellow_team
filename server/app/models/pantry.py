@@ -32,6 +32,13 @@ def public_post(post):
     }
 
 
+def _coordinates(location):
+    if not location:
+        return None
+    longitude, latitude = location["coordinates"]
+    return {"latitude": latitude, "longitude": longitude}
+
+
 class PantryModel:
     def __init__(self, db):
         self.collection = db["pantries"]
@@ -62,7 +69,7 @@ class PantryModel:
         """Every pantry with its posts, for the app."""
         pantries = self.collection.find(
             {},
-            {"name": 1, "address": 1, "email": 1, "phone_number": 1, "website": 1, "stream": 1, "stock": 1},
+            {"name": 1, "address": 1, "email": 1, "phone_number": 1, "website": 1, "location": 1, "stream": 1, "stock": 1},
         )
         return [
             {
@@ -72,6 +79,7 @@ class PantryModel:
                 "email": p.get("email"),
                 "phone_number": p.get("phone_number"),
                 "website": p.get("website"),
+                "coordinates": _coordinates(p.get("location")),
                 "stream": [public_post(post) for post in p.get("stream") or []],
                 # Only app version 1.3 reads this. Remove with legacy_routes.py.
                 "stock": [_legacy_stock_item(item) for item in p.get("stock") or []],

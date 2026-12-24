@@ -120,7 +120,8 @@ def test_change_password(client, sign_up):
 def test_public_list_has_no_private_fields(client, sign_up):
     sign_up()
     pantry = client.get("/pantry/").json["pantries"][0]
-    assert not {"password", "username", "location"} & pantry.keys()
+    assert not {"password", "username"} & pantry.keys()
+    assert pantry["coordinates"] == {"latitude": 40.4269, "longitude": -74.6747}
 
 
 def test_posts_from_before_2_0(app, client, sign_up):
