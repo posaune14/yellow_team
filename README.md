@@ -30,7 +30,7 @@ cp .env.example .env   # then fill in URI
 python run.py          # http://localhost:3000
 ```
 
-**Website** (needs Node 20.19+ or 22.12+)
+**Website** (needs Node 18+)
 
 ```bash
 cd ClientReact
